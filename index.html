@@ -152,6 +152,42 @@
 
     .about, .sns, .fan-name { background: var(--paper); }
 
+    .duo-visual {
+      width: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #eee6df;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .duo-visual img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .member-color {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .member-color-swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      flex: 0 0 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(81, 73, 67, .18);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.65);
+    }
+
     .intro {
       max-width: 720px;
       margin: 0 auto;
@@ -482,6 +518,10 @@
       </div>
     </section>
 
+    <figure class="duo-visual" aria-label="紗宵と暁那の2ショット">
+      <img src="dlamachic-k_duo.png" alt="ソファで寄り添う紗宵と暁那">
+    </figure>
+
     <section class="about" id="about">
       <div class="wrap">
         <div class="section-head">
@@ -538,6 +578,10 @@
             <h3>紗宵</h3>
             <div class="sub">SAYOI</div>
             <div class="phrase">宵を駆ける。</div>
+            <div class="member-color">
+              <span class="member-color-swatch" style="background-color: #e986b5;" aria-hidden="true"></span>
+              <span>Azalea Pink</span>
+            </div>
 
             <div class="profile">
               <dl>
@@ -547,6 +591,7 @@
                 <dt>MBTI</dt><dd>ENFP</dd>
                 <dt>趣味</dt><dd>愛ハムスターと遊ぶこと、愛犬との散歩</dd>
                 <dt>特技</dt><dd>遠くまで見渡せる視力／フォークの顔とニックネームを覚えること</dd>
+                <dt>メンバーカラー</dt><dd>Azalea Pink</dd>
               </dl>
               <p class="profile-activity">
                 <strong>BRAND PRODUCER</strong>
@@ -562,6 +607,10 @@
             <h3>暁那</h3>
             <div class="sub">AKINA</div>
             <div class="phrase">暁を告げる。</div>
+            <div class="member-color">
+              <span class="member-color-swatch" style="background-color: #f4f4f0;" aria-hidden="true"></span>
+              <span>Siberia White</span>
+            </div>
 
             <div class="profile">
               <dl>
@@ -571,6 +620,7 @@
                 <dt>MBTI</dt><dd>ENTJ</dd>
                 <dt>趣味</dt><dd>エゴサーチ、フォークへのいいね・リプライ</dd>
                 <dt>特技</dt><dd>絶対音感・耳コピ／フォークの顔とニックネームを覚えること</dd>
+                <dt>メンバーカラー</dt><dd>Siberia White</dd>
               </dl>
               <p class="profile-activity">
                 <strong>STREAMER</strong>
