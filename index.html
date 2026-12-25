@@ -20,7 +20,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -40,7 +39,7 @@
     }
 
     header {
-      height: 78px;
+      min-height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -62,9 +61,7 @@
       color: var(--muted);
     }
 
-    nav a:hover, .text-link:hover {
-      color: var(--rose-deep);
-    }
+    nav a:hover, .text-link:hover { color: var(--rose-deep); }
 
     .hero {
       min-height: 610px;
@@ -153,7 +150,7 @@
       margin: 8px 0 0;
     }
 
-    .about { background: var(--paper); }
+    .about, .sns, .fan-name { background: var(--paper); }
 
     .intro {
       max-width: 720px;
@@ -222,7 +219,7 @@
       margin: auto;
     }
 
-    .member-card { text-align: center; }
+    .member-card { text-align: center; min-width: 0; }
 
     .portrait {
       aspect-ratio: 4 / 5;
@@ -237,7 +234,6 @@
       letter-spacing: .16em;
     }
 
-    /* 紗宵のアーティスト写真 */
     .portrait img {
       width: 100%;
       height: 100%;
@@ -245,7 +241,6 @@
       display: block;
     }
 
-    /* 写真に重ねるローズ系グラデーション */
     .portrait.has-photo::after {
       content: "";
       position: absolute;
@@ -280,15 +275,112 @@
       font-size: 14px;
     }
 
-    .sns {
-      background: var(--paper);
+    .profile {
+      margin: 25px auto 0;
+      padding: 24px 26px;
+      max-width: 390px;
+      text-align: left;
+      background: rgba(255,255,255,.48);
+      border: 1px solid var(--line);
+    }
+
+    .profile dl {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 8px 12px;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .profile dt { color: var(--rose-deep); }
+    .profile dd { margin: 0; color: var(--muted); }
+
+    .profile-activity {
+      margin: 17px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .profile-activity strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--rose-deep);
+      font-weight: 400;
+    }
+
+    .fan-name { text-align: center; }
+
+    .fan-copy {
+      max-width: 740px;
+      margin: 0 auto;
       text-align: center;
     }
 
-    .sns p {
-      color: var(--muted);
-      font-size: 13px;
+    .fan-title {
+      margin: 0 0 8px;
+      color: #765663;
+      font: 400 clamp(36px, 6vw, 54px)/1.2 Georgia, serif;
+      letter-spacing: .08em;
     }
+
+    .fan-reading {
+      color: var(--rose-deep);
+      font-size: 12px;
+      letter-spacing: .22em;
+    }
+
+    .fan-lead {
+      margin: 28px 0 18px;
+      font-size: 17px;
+      color: #765663;
+    }
+
+    .parable {
+      max-width: 760px;
+      margin: 32px auto 0;
+      padding: 30px 34px;
+      background: #f5eee9;
+      border: 1px solid #eaded9;
+      text-align: left;
+    }
+
+    .parable p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .parable p:last-child { margin-bottom: 0; }
+
+    .word-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 26px auto 0;
+      max-width: 600px;
+    }
+
+    .word-card {
+      padding: 18px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.55);
+    }
+
+    .word-card strong {
+      display: block;
+      color: var(--rose-deep);
+      font: 22px Georgia, serif;
+      letter-spacing: .08em;
+    }
+
+    .word-card span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+
+    .fan-closing {
+      margin: 28px 0 0;
+      color: #765663;
+      font-size: 14px;
+    }
+
+    .sns { text-align: center; }
+    .sns p { color: var(--muted); font-size: 13px; }
 
     .text-link {
       display: inline-block;
@@ -308,25 +400,31 @@
       letter-spacing: .12em;
     }
 
-    footer .disclaimer {
-      margin-top: 5px;
-      letter-spacing: .08em;
-    }
+    footer .disclaimer { margin-top: 5px; letter-spacing: .08em; }
 
     @media (max-width: 650px) {
       .wrap { width: min(100% - 32px, 520px); }
-      header { height: 68px; }
+      header { min-height: 68px; gap: 12px; }
       .brand { font-size: 17px; }
-      nav { gap: 13px; font-size: 9px; }
+      nav { gap: 11px; font-size: 9px; }
       .hero { min-height: 540px; }
       section { padding: 72px 0; }
       .origin { padding: 26px 20px; }
-      .origin-row {
-        grid-template-columns: 70px 1fr;
-        gap: 12px;
-      }
+      .origin-row { grid-template-columns: 70px 1fr; gap: 12px; }
       .member-grid { gap: 14px; }
       .member-card h3 { font-size: 21px; }
+      .profile { padding: 18px 15px; }
+      .profile dl { grid-template-columns: 66px 1fr; gap: 7px 8px; font-size: 11px; }
+      .parable { padding: 24px 20px; }
+      .word-pair { gap: 10px; }
+      .word-card { padding: 15px 8px; }
+    }
+
+    @media (max-width: 380px) {
+      header { align-items: flex-start; flex-direction: column; justify-content: center; padding: 12px 0; }
+      nav { width: 100%; justify-content: space-between; }
+      .member-grid { grid-template-columns: 1fr; max-width: 330px; }
+      .profile { max-width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -341,6 +439,7 @@
     <nav aria-label="メインナビゲーション">
       <a href="#about">ABOUT</a>
       <a href="#member">MEMBER</a>
+      <a href="#fan-name">FAN NAME</a>
       <a href="#sns">SNS</a>
     </nav>
   </header>
@@ -413,6 +512,21 @@
             <h3>紗宵</h3>
             <div class="sub">SAYOI</div>
             <div class="phrase">宵を駆ける。</div>
+
+            <div class="profile">
+              <dl>
+                <dt>誕生日</dt><dd>12月9日</dd>
+                <dt>身長</dt><dd>163cm</dd>
+                <dt>血液型</dt><dd>O型</dd>
+                <dt>MBTI</dt><dd>ENFP</dd>
+                <dt>趣味</dt><dd>愛ハムスターと遊ぶこと、愛犬との散歩</dd>
+                <dt>特技</dt><dd>遠くまで見渡せる視力／ファンの顔とニックネームを覚えること</dd>
+              </dl>
+              <p class="profile-activity">
+                <strong>BRAND PRODUCER</strong>
+                アクセサリーブランドをプロデュース。マグネットピアスやフェイクピアスなど、ピアスホールがなくても楽しめるイヤーアクセサリーからスタートし、現在はアパレルまで幅広く展開。
+              </p>
+            </div>
           </article>
 
           <article class="member-card">
@@ -422,7 +536,63 @@
             <h3>暁那</h3>
             <div class="sub">AKINA</div>
             <div class="phrase">暁を告げる。</div>
+
+            <div class="profile">
+              <dl>
+                <dt>誕生日</dt><dd>12月9日</dd>
+                <dt>身長</dt><dd>163cm</dd>
+                <dt>血液型</dt><dd>O型</dd>
+                <dt>MBTI</dt><dd>ENTJ</dd>
+                <dt>趣味</dt><dd>エゴサーチ、ファンへのいいね・リプライ</dd>
+                <dt>特技</dt><dd>絶対音感・耳コピ／ファンの顔とニックネームを覚えること</dd>
+              </dl>
+              <p class="profile-activity">
+                <strong>STREAMER</strong>
+                個人配信者としてデビュー前から活動。ゲーム実況・雑談・歌配信など幅広いジャンルを扱い、現在も多忙の合間を縫って配信を続けている。
+              </p>
+            </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fan-name" id="fan-name">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="en">FAN NAME</span>
+          <h2>幸せを分かち合う仲間たち。</h2>
+        </div>
+
+        <div class="fan-copy">
+          <h3 class="fan-title">フォーク</h3>
+          <div class="fan-reading">FOLK / FORK</div>
+          <p class="fan-lead">私たちと、幸せを分け合う仲間たち。</p>
+
+          <div class="parable">
+            <p>
+              長い箸やフォークしかない世界で、自分だけで食べようとすれば飢えてしまう。
+              けれど、互いに食べさせ合えば、みんなが満たされる。
+            </p>
+            <p>
+              そんな寓話のように、誰かを満たすことが、自分の幸せにもなる。
+            </p>
+          </div>
+
+          <div class="word-pair">
+            <div class="word-card">
+              <strong>Folk</strong>
+              <span>仲間・人々・共同体</span>
+            </div>
+            <div class="word-card">
+              <strong>Fork</strong>
+              <span>互いに食べさせ合うフォーク</span>
+            </div>
+          </div>
+
+          <p class="fan-closing">
+            DLaMAchic-kとフォークは、喜びも幸せも分かち合い、<br>
+            ともに満たされていく。そんな関係でありたい。
+          </p>
         </div>
       </div>
     </section>
@@ -441,4 +611,7 @@
 
   <footer>
     <div>© DLaMAchic-k. All Rights Reserved.</div>
+    <div class="disclaimer">FICTIONAL CREATIVE PROJECT</div>
+  </footer>
+</body>
 </html>
