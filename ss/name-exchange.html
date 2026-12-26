@@ -1,43 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf7f1">
 
 <title>芸名、取り替えっこ！｜DLaMAchic-k</title>
 
 <style>
-/* =================================
-   DLaMAchic-k / SS PAGE
-================================= */
-
 :root {
   --cream: #fbf7f1;
   --ivory: #fffdf9;
-
   --pink: #e7b8c7;
   --pink-light: #f6e5e9;
   --pink-dark: #b97891;
-
   --text: #51494a;
   --sub-text: #918486;
   --line: #eadfe0;
-
-  /* 正式メンバーカラー */
-  --sayoi-color: #E986B5;  /* Azalea Pink */
-  --akina-color: #F4F4F0;  /* Siberia White */
+  --sayoi-color: #E986B5;
+  --akina-color: #F4F4F0;
 
   --font-serif: "Noto Serif JP", "Yu Mincho",
                 "Hiragino Mincho ProN", serif;
-
   --font-sans: "Noto Sans JP", "Yu Gothic",
                "Hiragino Kaku Gothic ProN", sans-serif;
 }
-
-/* =================================
-   BASE
-================================= */
 
 * {
   box-sizing: border-box;
@@ -45,7 +33,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -77,9 +65,7 @@ button {
   margin: 0 auto;
 }
 
-/* =================================
-   HEADER
-================================= */
+/* HEADER */
 
 .site-header {
   padding: 25px 15px 18px;
@@ -103,28 +89,30 @@ button {
   letter-spacing: 0.3em;
 }
 
-/* =================================
-   MOBILE MEMBER BAR
-   スマートフォンのみ表示
-================================= */
+/* MOBILE MEMBER BAR */
 
 .mobile-member-bar {
   display: none;
 }
 
 @media (max-width: 600px) {
-
   .mobile-member-bar {
     position: sticky;
     top: 0;
     z-index: 100;
+
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 20px;
 
     width: 100%;
-    padding: 7px 12px;
+
+    /* iPhoneのセーフエリアを確保 */
+    padding-top: calc(env(safe-area-inset-top, 0px) + 7px);
+    padding-right: 12px;
+    padding-bottom: 7px;
+    padding-left: 12px;
 
     background: rgba(255,253,249,0.96);
     border-bottom: 1px solid var(--line);
@@ -169,9 +157,7 @@ button {
   }
 }
 
-/* =================================
-   HERO
-================================= */
+/* HERO */
 
 .hero {
   padding: 65px 0 35px;
@@ -205,9 +191,7 @@ button {
   background: var(--pink);
 }
 
-/* =================================
-   MEMBER PHOTOS
-================================= */
+/* MEMBER PHOTOS */
 
 .members {
   display: grid;
@@ -296,9 +280,7 @@ button {
   border: 1px solid #cfcac5;
 }
 
-/* =================================
-   NAME EXCHANGE
-================================= */
+/* NAME EXCHANGE */
 
 .exchange {
   margin: 48px 0 55px;
@@ -364,9 +346,7 @@ button {
   line-height: 1.9;
 }
 
-/* =================================
-   STORY
-================================= */
+/* STORY */
 
 .story {
   padding: 0 9px;
@@ -401,22 +381,53 @@ button {
   margin: 0 0 1.7em;
 }
 
+/* DIALOGUE WITH AVATARS */
+
 .story-body .dialogue {
-  margin: 0 0 1.3em;
-  padding-left: 0.8em;
-  border-left: 2px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0 0 1.5em;
+  padding: 0;
+  border: none;
 }
 
-.dialogue.sayoi {
-  border-left-color: var(--sayoi-color);
+.dialogue-avatar {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  object-fit: cover;
 }
 
-.dialogue.akina {
-  border-left-color: #d5d2cd;
+.dialogue-content {
+  flex: 1;
+  min-width: 0;
 }
 
-.dialogue strong {
+.dialogue-speaker {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   font-weight: 600;
+  line-height: 1.5;
+}
+
+.dialogue.sayoi .dialogue-speaker {
+  color: var(--sayoi-color);
+}
+
+.dialogue.akina .dialogue-speaker {
+  color: #aaa99f;
+}
+
+.dialogue-text {
+  margin: 0 !important;
+  line-height: 2.3;
 }
 
 .story-body .inner-thought {
@@ -446,9 +457,7 @@ button {
   background: var(--line);
 }
 
-/* =================================
-   SYMMETRY PHOTO
-================================= */
+/* SYMMETRY PHOTO */
 
 .symmetry {
   margin: 65px 0 55px;
@@ -536,9 +545,7 @@ button {
   letter-spacing: 0.1em;
 }
 
-/* =================================
-   FOOTER
-================================= */
+/* FOOTER */
 
 .site-footer {
   padding: 35px 15px 45px;
@@ -575,20 +582,22 @@ button {
   font-size: 9px;
 }
 
-/* =================================
-   LIGHTBOX
-================================= */
+/* LIGHTBOX */
 
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 2000;
 
   display: none;
   align-items: center;
   justify-content: center;
 
-  padding: 55px 20px 25px;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 55px)
+    20px
+    calc(env(safe-area-inset-bottom, 0px) + 25px);
+
   background: rgba(38,30,32,0.94);
 }
 
@@ -607,8 +616,9 @@ button {
 
 .lightbox-close {
   position: absolute;
-  top: 12px;
-  right: 15px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 15px);
+
   width: 44px;
   height: 44px;
 
@@ -632,12 +642,9 @@ button {
   outline-offset: 4px;
 }
 
-/* =================================
-   RESPONSIVE
-================================= */
+/* RESPONSIVE */
 
 @media (min-width: 700px) {
-
   .hero {
     padding-top: 85px;
   }
@@ -664,7 +671,6 @@ button {
 }
 
 @media (max-width: 390px) {
-
   .page {
     width: calc(100% - 26px);
   }
@@ -688,12 +694,21 @@ button {
   .mobile-member-bar {
     gap: 13px;
   }
+
+  .dialogue-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .story-body .dialogue {
+    gap: 9px;
+  }
 }
 
-/* 動きを抑える設定 */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -706,8 +721,6 @@ button {
 
 <body>
 
-<!-- HEADER -->
-
 <header class="site-header">
   <a href="https://dlamachic-k.github.io/DLaMAchic-k/"
      class="site-logo">
@@ -716,7 +729,7 @@ button {
   </a>
 </header>
 
-<!-- MOBILE FIXED MEMBER REFERENCE -->
+<!-- MOBILE MEMBER BAR -->
 
 <nav class="mobile-member-bar" aria-label="メンバー情報">
 
@@ -743,19 +756,10 @@ button {
   <!-- TITLE -->
 
   <section class="hero">
-
-    <div class="hero-en">
-      DLaMAchic-k / SHORT STORY
-    </div>
-
+    <div class="hero-en">DLaMAchic-k / SHORT STORY</div>
     <h1>芸名、取り替えっこ！</h1>
-
-    <div class="hero-sub">
-      SAYOI × AKINA
-    </div>
-
+    <div class="hero-sub">SAYOI × AKINA</div>
     <div class="hero-line"></div>
-
   </section>
 
   <!-- MEMBER PHOTOS -->
@@ -763,55 +767,39 @@ button {
   <section class="members" aria-label="アーティスト写真">
 
     <article class="member-card">
-
       <div class="member-photo"
            data-lightbox
            role="button"
            tabindex="0"
            aria-label="紗宵の写真を拡大">
-
-        <img data-image="sayoi"
-             alt="紗宵のアーティスト写真">
-
+        <img data-image="sayoi" alt="紗宵のアーティスト写真">
         <span class="photo-hint">TAP TO VIEW</span>
-
       </div>
 
       <h2 class="member-name">紗宵</h2>
-
       <div class="member-en">SAYOI</div>
-
       <div class="member-color">
         <span class="color-dot sayoi-dot"></span>
         Azalea Pink
       </div>
-
     </article>
 
     <article class="member-card">
-
       <div class="member-photo"
            data-lightbox
            role="button"
            tabindex="0"
            aria-label="暁那の写真を拡大">
-
-        <img data-image="akina"
-             alt="暁那のアーティスト写真">
-
+        <img data-image="akina" alt="暁那のアーティスト写真">
         <span class="photo-hint">TAP TO VIEW</span>
-
       </div>
 
       <h2 class="member-name">暁那</h2>
-
       <div class="member-en">AKINA</div>
-
       <div class="member-color">
         <span class="color-dot akina-dot"></span>
         Siberia White
       </div>
-
     </article>
 
   </section>
@@ -819,7 +807,6 @@ button {
   <!-- NAME EXCHANGE -->
 
   <section class="exchange">
-
     <div class="exchange-label">A SPECIAL PROMISE</div>
 
     <h2 class="exchange-title">
@@ -827,7 +814,6 @@ button {
     </h2>
 
     <div class="exchange-flow">
-
       <div class="exchange-person">
         <span class="old-name">暁那</span>
         <span class="arrow-name">↓</span>
@@ -841,14 +827,12 @@ button {
         <span class="arrow-name">↓</span>
         <span class="new-name">暁那</span>
       </div>
-
     </div>
 
     <p class="exchange-note">
       相手から贈られた名前を、自分のものに。<br>
       これから二人で歩んでいくための、小さな約束。
     </p>
-
   </section>
 
   <!-- STORY -->
@@ -979,23 +963,25 @@ button {
       </p>
 
     </div>
-
   </article>
+
+  <!-- SYMMETRY -->
 
   <section class="symmetry" aria-label="二人の写真">
     <div class="symmetry-label">TOGETHER, ALWAYS</div>
     <h2>二人で、ひとつ。</h2>
 
     <div class="symmetry-pair">
+
       <div class="symmetry-member">
         <div class="symmetry-member-photo"
              data-lightbox
              role="button"
              tabindex="0"
              aria-label="紗宵の写真を拡大">
-          <img data-image="sayoi"
-               alt="紗宵のアーティスト写真">
+          <img data-image="sayoi" alt="紗宵のアーティスト写真">
         </div>
+
         <p class="symmetry-member-name">紗宵</p>
         <div class="symmetry-member-color">
           <span class="color-dot sayoi-dot"></span>
@@ -1011,15 +997,16 @@ button {
              role="button"
              tabindex="0"
              aria-label="暁那の写真を拡大">
-          <img data-image="akina"
-               alt="暁那のアーティスト写真">
+          <img data-image="akina" alt="暁那のアーティスト写真">
         </div>
+
         <p class="symmetry-member-name">暁那</p>
         <div class="symmetry-member-color">
           <span class="color-dot akina-dot"></span>
           Siberia White
         </div>
       </div>
+
     </div>
 
     <p class="symmetry-caption">これから先も、二人で。</p>
@@ -1030,7 +1017,6 @@ button {
 <!-- FOOTER -->
 
 <footer class="site-footer">
-
   <a class="back-link"
      href="https://dlamachic-k.github.io/DLaMAchic-k/">
     BACK TO OFFICIAL SITE
@@ -1041,7 +1027,6 @@ button {
   <div class="copyright">
     © DLaMAchic-k. All Rights Reserved.
   </div>
-
 </footer>
 
 <!-- LIGHTBOX -->
@@ -1068,33 +1053,71 @@ button {
 </div>
 
 <script>
-/* =================================
-   IMAGE PATH SETTINGS
-
-   画像はリポジトリ直下に配置：
-   ../sayoi.PNG
-   ../akina.png
-
-   data-image のキーで一元管理します。
-================================= */
+/* IMAGE PATH SETTINGS */
 
 const IMAGE_PATHS = {
   sayoi: "../sayoi.PNG",
   akina: "../akina.png"
 };
 
-/* ページ内の画像参照を一括設定 */
+/* LOAD ALL IMAGES */
 
 document.querySelectorAll("[data-image]").forEach(img => {
   const imagePath = IMAGE_PATHS[img.dataset.image];
+
   if (imagePath) {
     img.src = imagePath;
   }
 });
 
-/* =================================
-   ACCESSIBLE LIGHTBOX
-================================= */
+/* DIALOGUE AVATARS */
+
+document.querySelectorAll(".story-body .dialogue").forEach(dialogue => {
+
+  const isSayoi = dialogue.classList.contains("sayoi");
+  const isAkina = dialogue.classList.contains("akina");
+
+  if (!isSayoi && !isAkina) return;
+
+  const name = isSayoi ? "紗宵" : "暁那";
+  const imageKey = isSayoi ? "sayoi" : "akina";
+
+  const originalText = dialogue.textContent.trim();
+
+  const expression = new RegExp(
+    "^" + name + "「([\\s\\S]*)」$"
+  );
+
+  const match = originalText.match(expression);
+
+  if (!match) return;
+
+  const avatar = document.createElement("img");
+  avatar.className = "dialogue-avatar";
+  avatar.src = IMAGE_PATHS[imageKey];
+  avatar.alt = "";
+
+  const content = document.createElement("div");
+  content.className = "dialogue-content";
+
+  const speaker = document.createElement("span");
+  speaker.className = "dialogue-speaker";
+  speaker.textContent = name;
+
+  const text = document.createElement("p");
+  text.className = "dialogue-text";
+  text.textContent = match[1];
+
+  content.appendChild(speaker);
+  content.appendChild(text);
+
+  dialogue.textContent = "";
+  dialogue.appendChild(avatar);
+  dialogue.appendChild(content);
+
+});
+
+/* ACCESSIBLE LIGHTBOX */
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
@@ -1127,20 +1150,14 @@ function openLightbox(element) {
   lightbox.classList.add("active");
   lightbox.setAttribute("aria-hidden", "false");
 
-  // 背景の操作・読み上げを抑制
   backgroundElements.forEach(item => {
-    if (item) {
-      item.inert = true;
-    }
+    if (item) item.inert = true;
   });
 
-  // スクロールを停止
   previousBodyOverflow = document.body.style.overflow;
   document.body.style.overflow = "hidden";
 
   isOpen = true;
-
-  // 閉じるボタンへフォーカス
   closeButton.focus();
 }
 
@@ -1154,18 +1171,14 @@ function closeLightbox() {
   lightboxImage.src = "";
   lightboxImage.alt = "";
 
-  // 背景の操作を復帰
   backgroundElements.forEach(item => {
-    if (item) {
-      item.inert = false;
-    }
+    if (item) item.inert = false;
   });
 
   document.body.style.overflow = previousBodyOverflow;
 
   isOpen = false;
 
-  // 開く前の要素へフォーカスを戻す
   if (previousFocus) {
     previousFocus.focus();
   }
@@ -1173,7 +1186,7 @@ function closeLightbox() {
   previousFocus = null;
 }
 
-/* 写真のクリック・キーボード操作 */
+/* PHOTO CLICK AND KEYBOARD */
 
 document.querySelectorAll("[data-lightbox]").forEach(element => {
 
@@ -1184,9 +1197,7 @@ document.querySelectorAll("[data-lightbox]").forEach(element => {
   element.addEventListener("keydown", event => {
 
     if (event.key === "Enter" || event.key === " ") {
-
       event.preventDefault();
-
       openLightbox(element);
     }
 
@@ -1194,11 +1205,11 @@ document.querySelectorAll("[data-lightbox]").forEach(element => {
 
 });
 
-/* 閉じるボタン */
+/* CLOSE BUTTON */
 
 closeButton.addEventListener("click", closeLightbox);
 
-/* 背景部分のクリック */
+/* CLICK OUTSIDE IMAGE */
 
 lightbox.addEventListener("click", event => {
 
@@ -1208,23 +1219,20 @@ lightbox.addEventListener("click", event => {
 
 });
 
-/* Escキー・フォーカストラップ */
+/* ESCAPE AND FOCUS TRAP */
 
 document.addEventListener("keydown", event => {
 
   if (!isOpen) return;
 
-  // Escで閉じる
   if (event.key === "Escape") {
-
     event.preventDefault();
     closeLightbox();
     return;
-
   }
 
-  // Tabキーのフォーカスをダイアログ内に保持
   if (event.key === "Tab") {
+
     const focusable = Array.from(
       lightbox.querySelectorAll(
         'button:not([disabled]), [href], input:not([disabled]), ' +
@@ -1249,6 +1257,7 @@ document.addEventListener("keydown", event => {
       event.preventDefault();
       first.focus();
     }
+
   }
 
 });
