@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -61,7 +62,9 @@
       color: var(--muted);
     }
 
-    nav a:hover, .text-link:hover { color: var(--rose-deep); }
+    nav a:hover, .text-link:hover {
+      color: var(--rose-deep);
+    }
 
     .hero {
       min-height: 610px;
@@ -150,7 +153,9 @@
       margin: 8px 0 0;
     }
 
-    .about, .sns, .fan-name { background: var(--paper); }
+    .about, .sns, .fan-name {
+      background: var(--paper);
+    }
 
     .duo-visual {
       width: 100%;
@@ -255,7 +260,10 @@
       margin: auto;
     }
 
-    .member-card { text-align: center; min-width: 0; }
+    .member-card {
+      text-align: center;
+      min-width: 0;
+    }
 
     .portrait {
       aspect-ratio: 4 / 5;
@@ -347,6 +355,61 @@
       font-weight: 400;
     }
 
+    /* =================================
+       STORIES
+    ================================= */
+
+    .stories {
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .story-card {
+      display: block;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 30px 25px;
+      background: #f5eee9;
+      border: 1px solid #eaded9;
+      transition: background .3s, transform .3s;
+    }
+
+    .story-card:hover {
+      background: #fffaf7;
+      transform: translateY(-3px);
+    }
+
+    .story-number {
+      color: var(--rose-deep);
+      font: 12px Georgia, serif;
+      letter-spacing: .2em;
+    }
+
+    .story-card h3 {
+      margin: 12px 0 8px;
+      color: #765663;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: .12em;
+    }
+
+    .story-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .story-read {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 9px 24px;
+      border: 1px solid var(--champagne);
+      border-radius: 30px;
+      color: var(--rose-deep);
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+
     .fan-name { text-align: center; }
 
     .fan-copy {
@@ -383,7 +446,12 @@
       text-align: left;
     }
 
-    .parable p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .parable p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .parable p:last-child { margin-bottom: 0; }
 
     .word-pair {
@@ -407,7 +475,12 @@
       letter-spacing: .08em;
     }
 
-    .word-card span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .word-card span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
 
     .chic-chick {
       max-width: 760px;
@@ -461,7 +534,10 @@
       letter-spacing: .12em;
     }
 
-    footer .disclaimer { margin-top: 5px; letter-spacing: .08em; }
+    footer .disclaimer {
+      margin-top: 5px;
+      letter-spacing: .08em;
+    }
 
     @media (max-width: 650px) {
       .wrap { width: min(100% - 32px, 520px); }
@@ -475,22 +551,48 @@
       .member-grid { gap: 14px; }
       .member-card h3 { font-size: 21px; }
       .profile { padding: 18px 15px; }
-      .profile dl { grid-template-columns: 66px 1fr; gap: 7px 8px; font-size: 11px; }
+      .profile dl {
+        grid-template-columns: 66px 1fr;
+        gap: 7px 8px;
+        font-size: 11px;
+      }
       .parable { padding: 24px 20px; }
       .word-pair { gap: 10px; }
       .word-card { padding: 15px 8px; }
       .chic-chick { padding: 23px 20px; }
+
+      .story-card {
+        padding: 26px 18px;
+      }
     }
 
     @media (max-width: 380px) {
-      header { align-items: flex-start; flex-direction: column; justify-content: center; padding: 12px 0; }
-      nav { width: 100%; justify-content: space-between; }
-      .member-grid { grid-template-columns: 1fr; max-width: 330px; }
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 0;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .member-grid {
+        grid-template-columns: 1fr;
+        max-width: 330px;
+      }
+
       .profile { max-width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+
+      .story-card {
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -498,9 +600,11 @@
 <body>
   <header class="wrap">
     <a class="brand" href="#top">DLaMAchic-k</a>
+
     <nav aria-label="メインナビゲーション">
       <a href="#about">ABOUT</a>
       <a href="#member">MEMBER</a>
+      <a href="#stories">STORIES</a>
       <a href="#fan-name">FAN NAME</a>
       <a href="#sns">SNS</a>
     </nav>
@@ -575,9 +679,11 @@
             <div class="portrait has-photo">
               <img src="sayoi.PNG" alt="紗宵のアーティスト写真">
             </div>
+
             <h3>紗宵</h3>
             <div class="sub">SAYOI</div>
             <div class="phrase">宵を駆ける。</div>
+
             <div class="member-color">
               <span class="member-color-swatch" style="background-color: #e986b5;" aria-hidden="true"></span>
               <span>Azalea Pink</span>
@@ -593,6 +699,7 @@
                 <dt>特技</dt><dd>遠くまで見渡せる視力／フォークの顔とニックネームを覚えること</dd>
                 <dt>メンバーカラー</dt><dd>Azalea Pink（「西洋ツツジ」の花色）</dd>
               </dl>
+
               <p class="profile-activity">
                 <strong>BRAND PRODUCER</strong>
                 ファッションブランドをプロデュース。マグネットピアスやフェイクピアスなど、ピアスホールがなくても楽しめるイヤーアクセサリーからスタートし、現在はアクセサリーからアパレルまで幅広く展開。
@@ -604,9 +711,11 @@
             <div class="portrait has-photo">
               <img src="akina.png" alt="暁那のアーティスト写真">
             </div>
+
             <h3>暁那</h3>
             <div class="sub">AKINA</div>
             <div class="phrase">暁を告げる。</div>
+
             <div class="member-color">
               <span class="member-color-swatch" style="background-color: #f4f4f0;" aria-hidden="true"></span>
               <span>Siberia White</span>
@@ -622,6 +731,7 @@
                 <dt>特技</dt><dd>絶対音感・耳コピ／フォークの顔とニックネームを覚えること</dd>
                 <dt>メンバーカラー</dt><dd>Siberia White（百合の品種「シベリア」）</dd>
               </dl>
+
               <p class="profile-activity">
                 <strong>STREAMER</strong>
                 個人配信者としてデビュー前から活動。ゲーム実況・雑談・歌配信など幅広いジャンルを扱い、現在も多忙の合間を縫って配信を続けている。
@@ -629,6 +739,33 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+
+    <section class="stories" id="stories">
+      <div class="wrap">
+
+        <div class="section-head">
+          <span class="en">STORIES</span>
+          <h2>二人が紡ぐ、小さな物語。</h2>
+        </div>
+
+        <a class="story-card" href="ss/name-exchange.html">
+
+          <div class="story-number">SHORT STORY 01</div>
+
+          <h3>芸名、取り替えっこ！</h3>
+
+          <p>
+            二人が芸名を交換した、デビュー前の小さな約束。
+          </p>
+
+          <span class="story-read">READ STORY　→</span>
+
+        </a>
+
       </div>
     </section>
 
@@ -659,6 +796,7 @@
               <strong>Folk</strong>
               <span>仲間・人々・共同体</span>
             </div>
+
             <div class="word-card">
               <strong>Fork</strong>
               <span>互いに食べさせ合うフォーク</span>
@@ -695,8 +833,15 @@
           <span class="en">SNS</span>
           <h2>最新情報はこちら</h2>
         </div>
+
         <p>二人の活動や日々のことを、公式Xでお届けします。</p>
-        <a class="text-link" href="https://x.com/DLaMAchic_k" target="_blank" rel="noopener noreferrer">X　@DLaMAchic_k</a>
+
+        <a class="text-link"
+           href="https://x.com/DLaMAchic_k"
+           target="_blank"
+           rel="noopener noreferrer">
+          X　@DLaMAchic_k
+        </a>
       </div>
     </section>
   </main>
@@ -707,3 +852,4 @@
   </footer>
 </body>
 </html>
+
