@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f1">
+<title>開演五分前、幕が上がるまで。｜DLaMAchic-k</title>
+<style>
+
+:root {
+  --cream: #fbf7f1;
+  --ivory: #fffdf9;
+  --pink: #e7b8c7;
+  --pink-light: #f6e5e9;
+  --pink-dark: #b97891;
+  --text: #51494a;
+  --sub-text: #918486;
+  --line: #eadfe0;
+  --sayoi-color: #E986B5;
+  --akina-color: #F4F4F0;
+
+  --font-serif: "Noto Serif JP", "Yu Mincho",
+                "Hiragino Mincho ProN", serif;
+  --font-sans: "Noto Sans JP", "Yu Gothic",
+               "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--font-serif);
+  line-height: 2.15;
+  letter-spacing: 0.055em;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  width: min(100% - 36px, 760px);
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.site-header {
+  padding: 25px 15px 18px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+}
+
+.site-logo span {
+  display: block;
+  margin-top: 2px;
+  color: var(--sub-text);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+/* MOBILE MEMBER BAR */
+
+.mobile-member-bar {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .mobile-member-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    width: 100%;
+
+    /* iPhoneのセーフエリアを確保 */
+    padding-top: calc(env(safe-area-inset-top, 0px) + 7px);
+    padding-right: 12px;
+    padding-bottom: 7px;
+    padding-left: 12px;
+
+    background: rgba(255,253,249,0.96);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(80,50,55,0.04);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .mini-member {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .mini-member img {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+
+  .mini-member-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+
+  .mini-member-name {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .mini-member-en {
+    color: var(--sub-text);
+    font-family: var(--font-sans);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* HERO */
+
+.hero {
+  padding: 65px 0 35px;
+  text-align: center;
+}
+
+.hero-en {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+}
+
+.hero h1 {
+  margin: 13px 0 8px;
+  font-size: clamp(25px, 5vw, 34px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.hero-sub {
+  color: var(--sub-text);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.hero-line {
+  width: 45px;
+  height: 1px;
+  margin: 28px auto 0;
+  background: var(--pink);
+}
+
+/* MEMBER PHOTOS */
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 30px auto 0;
+}
+
+.member-card {
+  min-width: 0;
+  text-align: center;
+}
+
+.member-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #f0e9e5;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.member-photo:hover img {
+  transform: scale(1.035);
+}
+
+.photo-hint {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  padding: 3px 8px;
+  background: rgba(255,253,249,0.88);
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.member-name {
+  margin: 15px 0 0;
+  font-size: clamp(19px, 4vw, 24px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.member-en {
+  margin-top: -2px;
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+}
+
+.member-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.color-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.sayoi-dot {
+  background: var(--sayoi-color);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.akina-dot {
+  background: var(--akina-color);
+  border: 1px solid #cfcac5;
+}
+
+/* NAME EXCHANGE */
+
+.exchange {
+  margin: 48px 0 55px;
+  padding: 25px 15px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.exchange-label {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+.exchange-title {
+  margin: 8px 0 20px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.exchange-flow {
+  display: grid;
+  grid-template-columns: 1fr 35px 1fr;
+  align-items: center;
+  gap: 5px;
+}
+
+.exchange-person {
+  padding: 12px 5px;
+  background: var(--cream);
+}
+
+.exchange-person .old-name {
+  color: var(--sub-text);
+  font-size: 12px;
+  text-decoration: line-through;
+  text-decoration-color: var(--pink-dark);
+}
+
+.exchange-person .arrow-name {
+  display: block;
+  margin: 3px 0;
+  color: var(--pink-dark);
+  font-size: 16px;
+}
+
+.exchange-person .new-name {
+  font-size: 19px;
+  letter-spacing: 0.1em;
+}
+
+.exchange-arrow {
+  color: var(--pink-dark);
+  font-size: 19px;
+}
+
+.exchange-note {
+  margin: 18px 0 0;
+  color: var(--sub-text);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* STORY */
+
+.story {
+  padding: 0 9px;
+}
+
+.story-heading {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.story-heading span {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+.story-heading h2 {
+  margin: 7px 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+
+.story-body {
+  font-size: 14px;
+  line-height: 2.5;
+  overflow-wrap: anywhere;
+}
+
+.story-body p {
+  margin: 0 0 1.7em;
+}
+
+/* DIALOGUE WITH AVATARS */
+
+.story-body .dialogue {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0 0 1.5em;
+  padding: 0;
+  border: none;
+}
+
+.dialogue-avatar {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
+.dialogue-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialogue-speaker {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.dialogue.sayoi .dialogue-speaker {
+  color: var(--sayoi-color);
+}
+
+.dialogue.akina .dialogue-speaker {
+  color: #aaa99f;
+}
+
+.dialogue-text {
+  margin: 0 !important;
+  line-height: 2.3;
+}
+
+.story-body .inner-thought {
+  margin: 35px 0;
+  padding: 20px 19px;
+  background: var(--pink-light);
+  color: #766267;
+  font-size: 13px;
+  line-height: 2.4;
+}
+
+.story-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 45px 0;
+  color: var(--pink-dark);
+  font-size: 12px;
+}
+
+.story-divider::before,
+.story-divider::after {
+  content: "";
+  width: 35px;
+  height: 1px;
+  background: var(--line);
+}
+
+/* SYMMETRY PHOTO */
+
+.symmetry {
+  margin: 65px 0 55px;
+  text-align: center;
+}
+
+.symmetry-label {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+.symmetry h2 {
+  margin: 8px 0 20px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.symmetry-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  max-width: 610px;
+  margin: 0 auto;
+}
+
+.symmetry-member {
+  min-width: 0;
+  text-align: center;
+}
+
+.symmetry-member-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #f0e9e5;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+
+.symmetry-member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.symmetry-member-photo:hover img {
+  transform: scale(1.035);
+}
+
+.symmetry-member-name {
+  margin: 12px 0 0;
+  font-size: clamp(17px, 3.5vw, 21px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.symmetry-member-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.symmetry-divider {
+  width: 1px;
+  height: 75%;
+  min-height: 90px;
+  margin: 0;
+  background: var(--sayoi-color);
+}
+
+.symmetry-caption {
+  margin-top: 15px;
+  color: var(--sub-text);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 35px 15px 45px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.back-link {
+  display: inline-block;
+  padding: 9px 23px;
+  border: 1px solid var(--pink);
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  transition: background 0.3s;
+}
+
+.back-link:hover {
+  background: var(--pink-light);
+}
+
+.footer-logo {
+  margin-top: 28px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.copyright {
+  margin-top: 8px;
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 9px;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 55px)
+    20px
+    calc(env(safe-area-inset-bottom, 0px) + 25px);
+
+  background: rgba(38,30,32,0.94);
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 5px 35px rgba(0,0,0,0.2);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 15px);
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.lightbox-close:focus-visible,
+.member-photo:focus-visible,
+.symmetry-member-photo:focus-visible,
+.back-link:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 700px) {
+  .hero {
+    padding-top: 85px;
+  }
+
+  .members {
+    gap: 30px;
+    max-width: 610px;
+  }
+
+  .story {
+    padding: 0 35px;
+  }
+
+  .story-body {
+    font-size: 15px;
+    line-height: 2.7;
+  }
+
+  .exchange {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .page {
+    width: calc(100% - 26px);
+  }
+
+  .members {
+    gap: 11px;
+  }
+
+  .member-name {
+    font-size: 18px;
+  }
+
+  .story {
+    padding: 0 3px;
+  }
+
+  .story-body {
+    font-size: 13px;
+  }
+
+  .mobile-member-bar {
+    gap: 13px;
+  }
+
+  .dialogue-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .story-body .dialogue {
+    gap: 9px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+.story-body .stage-direction {
+  margin: 2.1em 0;
+  color: var(--sub-text);
+  font-size: 0.92em;
+  text-align: center;
+  line-height: 2.35;
+}
+.story-body .story-divider {
+  margin: 38px 0;
+}
+.promise {
+  margin: 48px 0 55px;
+  padding: 28px 18px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.promise-label {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: .3em;
+}
+.promise-main {
+  margin: 12px 0 8px;
+  font-size: clamp(18px, 4vw, 23px);
+  letter-spacing: .12em;
+}
+.promise-sub {
+  margin: 0;
+  color: var(--sub-text);
+  font-size: 11px;
+}
+.duo-line {
+  margin: 1.8em 0 !important;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.closing-line {
+  margin-top: 35px !important;
+  color: var(--pink-dark);
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: .22em;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href="https://dlamachic-k.github.io/DLaMAchic-k/" class="site-logo">
+    DLaMAchic-k
+    <span>OFFICIAL SITE</span>
+  </a>
+</header>
+
+<nav class="mobile-member-bar" aria-label="メンバー情報">
+  <div class="mini-member">
+    <img data-image="sayoi" alt="">
+    <div class="mini-member-info">
+      <span class="mini-member-name">紗宵</span>
+      <span class="mini-member-en">SAYOI</span>
+    </div>
+  </div>
+  <div class="mini-member">
+    <img data-image="akina" alt="">
+    <div class="mini-member-info">
+      <span class="mini-member-name">暁那</span>
+      <span class="mini-member-en">AKINA</span>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <section class="hero">
+    <div class="hero-en">DLaMAchic-k / SHORT STORY</div>
+    <h1>開演五分前、幕が上がるまで。</h1>
+    <div class="hero-sub">SAYOI × AKINA</div>
+    <div class="hero-line"></div>
+  </section>
+
+  <section class="members" aria-label="アーティスト写真">
+    <article class="member-card">
+      <div class="member-photo" data-lightbox role="button" tabindex="0" aria-label="紗宵の写真を拡大">
+        <img data-image="sayoi" alt="紗宵のアーティスト写真">
+        <span class="photo-hint">TAP TO VIEW</span>
+      </div>
+      <h2 class="member-name">紗宵</h2>
+      <div class="member-en">SAYOI</div>
+      <div class="member-color"><span class="color-dot sayoi-dot"></span>Azalea Pink</div>
+    </article>
+    <article class="member-card">
+      <div class="member-photo" data-lightbox role="button" tabindex="0" aria-label="暁那の写真を拡大">
+        <img data-image="akina" alt="暁那のアーティスト写真">
+        <span class="photo-hint">TAP TO VIEW</span>
+      </div>
+      <h2 class="member-name">暁那</h2>
+      <div class="member-en">AKINA</div>
+      <div class="member-color"><span class="color-dot akina-dot"></span>Siberia White</div>
+    </article>
+  </section>
+
+  <section class="promise">
+    <div class="promise-label">A MOMENT BEFORE THE STAGE</div>
+    <div class="promise-main">Don't Leave Me Alone</div>
+    <p class="promise-sub">二人で、ひとつ。これから先も、二人で。</p>
+  </section>
+
+  <article class="story">
+    <header class="story-heading">
+      <span>SHORT STORY</span>
+      <h2>開演五分前、幕が上がるまで。</h2>
+    </header>
+
+    <div class="story-body">
+      <p>開演まで、あと五分。</p>
+
+      <p>巨大な会場の向こうから、観客たちの歓声が楽屋まで響いていた。</p>
+
+      <p>紗宵は落ち着かない様子で、何度もステージ袖のほうを見ている。</p>
+
+      <p class="dialogue sayoi">紗宵「……すごいね、るったん。今日、あんなにいっぱいのお客さんが来てくれてるんだね」</p>
+
+      <p class="dialogue akina">暁那「ええ。私たちのために、これだけの人が集まってくれたのね」</p>
+
+      <p>暁那は微笑んだ。</p>
+
+      <p>その声はいつもどおり穏やかだったけれど、膝の上で重ねた指先には、ほんの少しだけ力が入っていた。</p>
+
+      <p class="dialogue sayoi">紗宵「……楽しみだね！」</p>
+
+      <p class="dialogue akina">暁那「ふふ。そうね」</p>
+
+      <p>紗宵は胸元に手を当てる。高鳴る鼓動は、決して不安だけのものではなかった。</p>
+
+      <p>早く歌いたい。踊りたい。二人の歌を届けたい。</p>
+
+      <p>そんな気持ちが、身体の内側からあふれていた。</p>
+
+      <p>けれど、そのままでは胸が高鳴りすぎてしまう。ほんの少しだけ、いつもの空気に戻りたかった。</p>
+
+      <p>紗宵は、くるっと暁那のほうへ振り返った。</p>
+
+      <p class="dialogue sayoi">紗宵「ねえ、るったん」</p>
+
+      <p class="dialogue akina">暁那「なあに、さや？」</p>
+
+      <p class="dialogue sayoi">紗宵「今日、ノーミスで終えたらさ……夜ごはんにビーフシチューの掛かったオムライス作ってくれる？」</p>
+
+      <p>あまりにも真剣な顔だった。</p>
+
+      <p>暁那は一瞬だけ目を丸くし、それから涼しげに微笑んだ。</p>
+
+      <p class="dialogue akina">暁那「仕方ないわね。その代わり、あーたは絶対にキッチンに近づかないこと。約束できる？」</p>
+
+      <p class="dialogue sayoi">紗宵「ひぃっ、お鍋に絵の具はもう入れないもん！😭☆」</p>
+
+      <p class="dialogue akina">暁那「……あれは本当に驚いたわ」</p>
+
+      <p class="dialogue sayoi">紗宵「もうしません！ だから絶対作ってね！」</p>
+
+      <p class="dialogue akina">暁那「ふふ。約束よ」</p>
+
+      <p>暁那は紗宵の顔を見つめた。</p>
+
+      <p class="dialogue akina">暁那「……さあ、行きましょう、私の王子様」</p>
+
+      <p class="dialogue sayoi">紗宵「うんっ！」</p>
+
+      <div class="story-divider">✦</div>
+
+      <p>二人は静かに向かい合った。</p>
+
+      <p class="stage-direction">そっと掌を合わせる。<br>互いの手の温度を確かめるように。<br>呼吸の速さを感じ取るように。</p>
+
+      <p>周囲の音が、少しずつ遠ざかっていく。</p>
+
+      <p class="stage-direction">吸って、吐いて。<br>相手の呼吸に、自分の呼吸を重ねる。</p>
+
+      <p>やがて、お互いの鼓動のテンポが揃った瞬間、二人はそっと額を合わせた。</p>
+
+      <p class="stage-direction">小指を軽く絡める。<br>まぶたを閉じ、誰にも聞こえないほどの声で囁いた。</p>
+
+      <p class="dialogue sayoi">紗宵「……預けた名前、よろしくね、暁那」</p>
+
+      <p class="dialogue akina">暁那「……ええ、離さないわ、紗宵」</p>
+
+      <p>それは、二人が互いに贈り合った名前への返事。</p>
+
+      <p>誰かに与えられた役割ではなく、自分たちで選び取った名前。</p>
+
+      <p>その名前を背負って、今日も二人でここに立つ。</p>
+
+      <p class="stage-direction">ゆっくりと、まぶたを開く。<br>額を合わせたまま、至近距離で互いの視線を捉える。</p>
+
+      <p>近すぎて、少し焦点が合わない。</p>
+
+      <p>それでも、そこにいる相手のことは分かる。</p>
+
+      <p class="dialogue sayoi">紗宵「……あたしたちのドラマ、始めよっか」</p>
+
+      <p class="dialogue akina">暁那「……ええ。私たちのドラマを、最高のものにしましょう」</p>
+
+      <p class="stage-direction">二人は静かに額を離した。<br>そして、互いの拳を合わせる。</p>
+
+      <p class="duo-line">二人「Don't Leave Me Alone, 二人で、ひとつ。」</p>
+
+      <div class="story-divider">✦</div>
+
+      <p>その瞬間、楽屋の外からスタッフの声が響いた。</p>
+
+      <p>「紗宵さん、暁那さん、スタンバイお願いします！」</p>
+
+      <p class="dialogue sayoi">紗宵「はーい！」</p>
+
+      <p>紗宵が返事をする。</p>
+
+      <p>暁那は微笑み、紗宵の隣に並んだ。</p>
+
+      <p>二人は歩き出す。</p>
+
+      <p>これから始まるのは、誰かが用意した物語ではない。</p>
+
+      <p>紗宵と暁那、二人が選び、二人で紡いできた物語。</p>
+
+      <p>ステージの向こうには、二人を待つ大勢の観客がいる。</p>
+
+      <p class="dialogue sayoi">紗宵「行こっ、暁那！」</p>
+
+      <p class="dialogue akina">暁那「ええ、紗宵」</p>
+
+      <p>二人の名前が、今夜も大きな会場に響き渡る。</p>
+
+      <p class="closing-line">TOGETHER, ALWAYS.</p>
+      <p style="text-align:center; margin-top:0;">二人で、ひとつ。これから先も、二人で。</p>
+    </div>
+  </article>
+
+  <section class="symmetry" aria-label="二人の写真">
+    <div class="symmetry-label">TOGETHER, ALWAYS</div>
+    <h2>二人で、ひとつ。</h2>
+    <div class="symmetry-pair">
+      <div class="symmetry-member">
+        <div class="symmetry-member-photo" data-lightbox role="button" tabindex="0" aria-label="紗宵の写真を拡大">
+          <img data-image="sayoi" alt="紗宵のアーティスト写真">
+        </div>
+        <p class="symmetry-member-name">紗宵</p>
+        <div class="symmetry-member-color"><span class="color-dot sayoi-dot"></span>Azalea Pink</div>
+      </div>
+      <div class="symmetry-divider" aria-hidden="true"></div>
+      <div class="symmetry-member">
+        <div class="symmetry-member-photo" data-lightbox role="button" tabindex="0" aria-label="暁那の写真を拡大">
+          <img data-image="akina" alt="暁那のアーティスト写真">
+        </div>
+        <p class="symmetry-member-name">暁那</p>
+        <div class="symmetry-member-color"><span class="color-dot akina-dot"></span>Siberia White</div>
+      </div>
+    </div>
+    <p class="symmetry-caption">これから先も、二人で。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="back-link" href="https://dlamachic-k.github.io/DLaMAchic-k/">BACK TO OFFICIAL SITE</a>
+  <div class="footer-logo">DLaMAchic-k</div>
+  <div class="copyright">© DLaMAchic-k. All Rights Reserved.</div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示" aria-hidden="true" tabindex="-1">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="写真を閉じる">×</button>
+  <img src="" alt="" id="lightbox-image">
+</div>
+
+<script>
+
+/* IMAGE PATH SETTINGS */
+
+const IMAGE_PATHS = {
+  sayoi: "../sayoi.PNG",
+  akina: "../akina.png"
+};
+
+/* LOAD ALL IMAGES */
+
+document.querySelectorAll("[data-image]").forEach(img => {
+  const imagePath = IMAGE_PATHS[img.dataset.image];
+
+  if (imagePath) {
+    img.src = imagePath;
+  }
+});
+
+/* DIALOGUE AVATARS */
+
+document.querySelectorAll(".story-body .dialogue").forEach(dialogue => {
+
+  const isSayoi = dialogue.classList.contains("sayoi");
+  const isAkina = dialogue.classList.contains("akina");
+
+  if (!isSayoi && !isAkina) return;
+
+  const name = isSayoi ? "紗宵" : "暁那";
+  const imageKey = isSayoi ? "sayoi" : "akina";
+
+  const originalText = dialogue.textContent.trim();
+
+  const expression = new RegExp(
+    "^" + name + "「([\\s\\S]*)」$"
+  );
+
+  const match = originalText.match(expression);
+
+  if (!match) return;
+
+  const avatar = document.createElement("img");
+  avatar.className = "dialogue-avatar";
+  avatar.src = IMAGE_PATHS[imageKey];
+  avatar.alt = "";
+
+  const content = document.createElement("div");
+  content.className = "dialogue-content";
+
+  const speaker = document.createElement("span");
+  speaker.className = "dialogue-speaker";
+  speaker.textContent = name;
+
+  const text = document.createElement("p");
+  text.className = "dialogue-text";
+  text.textContent = match[1];
+
+  content.appendChild(speaker);
+  content.appendChild(text);
+
+  dialogue.textContent = "";
+  dialogue.appendChild(avatar);
+  dialogue.appendChild(content);
+
+});
+
+/* ACCESSIBLE LIGHTBOX */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const closeButton = document.getElementById("lightbox-close");
+
+const backgroundElements = [
+  document.querySelector(".site-header"),
+  document.querySelector(".mobile-member-bar"),
+  document.querySelector("main"),
+  document.querySelector(".site-footer")
+];
+
+let previousFocus = null;
+let previousBodyOverflow = "";
+let isOpen = false;
+
+function openLightbox(element) {
+
+  if (isOpen) return;
+
+  const image = element.querySelector("img");
+
+  if (!image || !image.src) return;
+
+  previousFocus = element;
+
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+
+  lightbox.classList.add("active");
+  lightbox.setAttribute("aria-hidden", "false");
+
+  backgroundElements.forEach(item => {
+    if (item) item.inert = true;
+  });
+
+  previousBodyOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  isOpen = true;
+  closeButton.focus();
+}
+
+function closeLightbox() {
+
+  if (!isOpen) return;
+
+  lightbox.classList.remove("active");
+  lightbox.setAttribute("aria-hidden", "true");
+
+  lightboxImage.src = "";
+  lightboxImage.alt = "";
+
+  backgroundElements.forEach(item => {
+    if (item) item.inert = false;
+  });
+
+  document.body.style.overflow = previousBodyOverflow;
+
+  isOpen = false;
+
+  if (previousFocus) {
+    previousFocus.focus();
+  }
+
+  previousFocus = null;
+}
+
+/* PHOTO CLICK AND KEYBOARD */
+
+document.querySelectorAll("[data-lightbox]").forEach(element => {
+
+  element.addEventListener("click", () => {
+    openLightbox(element);
+  });
+
+  element.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(element);
+    }
+
+  });
+
+});
+
+/* CLOSE BUTTON */
+
+closeButton.addEventListener("click", closeLightbox);
+
+/* CLICK OUTSIDE IMAGE */
+
+lightbox.addEventListener("click", event => {
+
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+
+});
+
+/* ESCAPE AND FOCUS TRAP */
+
+document.addEventListener("keydown", event => {
+
+  if (!isOpen) return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeLightbox();
+    return;
+  }
+
+  if (event.key === "Tab") {
+
+    const focusable = Array.from(
+      lightbox.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), ' +
+        'select:not([disabled]), textarea:not([disabled]), ' +
+        '[tabindex]:not([tabindex="-1"])'
+      )
+    ).filter(item => item.getClientRects().length > 0);
+
+    if (focusable.length === 0) {
+      event.preventDefault();
+      lightbox.focus();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+
+  }
+
+});
+
+
+</script>
+</body>
+</html>
