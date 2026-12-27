@@ -53,7 +53,7 @@
     button.addEventListener("click", () => {
       applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
     });
-    const header = document.querySelector(".site-header, body > header");
+    const header = document.querySelector(".site-header, header");
     (header || document.body).appendChild(button);
     updateButton(button, currentTheme());
   }
