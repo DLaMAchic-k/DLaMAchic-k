@@ -304,3 +304,74 @@ html[data-theme] .exchange-person { background: var(--theme-surface-soft); }
 html[data-theme] .lightbox { background: var(--lightbox-bg); }
 html[data-theme] .photo-hint { background: var(--photo-hint-bg); }
 html[data-theme] .story-body .inner-thought { color: var(--theme-text); }
+
+
+
+/* Top page header: responsive theme toggle layout */
+body > header.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 78px;
+  height: auto;
+  padding: 12px 0;
+}
+
+body > header.wrap > .brand {
+  flex: 0 0 auto;
+  order: 1;
+}
+
+body > header.wrap > nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  order: 2;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+body > header.wrap > .theme-toggle {
+  position: static;
+  top: auto;
+  right: auto;
+  transform: none;
+  flex: 0 0 auto;
+  order: 3;
+  margin: 0;
+}
+
+/* Mobile: navigation moves to its own row */
+@media (max-width: 650px) {
+  body > header.wrap {
+    min-height: 68px;
+    gap: 10px 12px;
+  }
+
+  body > header.wrap > nav {
+    flex: 1 1 100%;
+    order: 3;
+    justify-content: space-between;
+    column-gap: 8px;
+  }
+
+  body > header.wrap > .theme-toggle {
+    order: 2;
+  }
+}
+
+/* Narrow screens: keep logo and toggle together */
+@media (max-width: 380px) {
+  body > header.wrap {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  body > header.wrap > nav {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
