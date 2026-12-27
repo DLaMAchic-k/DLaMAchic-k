@@ -10,16 +10,16 @@
 
 <style>
 :root {
-  --cream: var(--story-cream);
-  --ivory: var(--story-ivory);
-  --pink: var(--story-pink);
-  --pink-light: var(--story-pink-light);
-  --pink-dark: var(--story-pink-dark);
-  --text: var(--story-text);
-  --sub-text: var(--story-muted);
-  --line: var(--story-line);
-  --sayoi-color: var(--brand-sayoi);
-  --akina-color: var(--brand-akina);
+  --cream: #fbf7f1;
+  --ivory: #fffdf9;
+  --pink: #e7b8c7;
+  --pink-light: #f6e5e9;
+  --pink-dark: #b97891;
+  --text: #51494a;
+  --sub-text: #918486;
+  --line: #eadfe0;
+  --sayoi-color: #E986B5;
+  --akina-color: #F4F4F0;
 
   --font-serif: "Noto Serif JP", "Yu Mincho",
                 "Hiragino Mincho ProN", serif;
@@ -114,9 +114,9 @@ button {
     padding-bottom: 7px;
     padding-left: 12px;
 
-    background: var(--bar-bg);
+    background: rgba(255,253,249,0.96);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 2px 8px var(--bar-shadow);
+    box-shadow: 0 2px 8px rgba(80,50,55,0.04);
 
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -209,7 +209,7 @@ button {
   position: relative;
   overflow: hidden;
   aspect-ratio: 3 / 4;
-  background: var(--photo-placeholder);
+  background: #f0e9e5;
   border: 1px solid var(--line);
   cursor: zoom-in;
 }
@@ -230,7 +230,7 @@ button {
   right: 9px;
   bottom: 8px;
   padding: 3px 8px;
-  background: var(--photo-hint-bg);
+  background: rgba(255,253,249,0.88);
   color: var(--sub-text);
   font-family: var(--font-sans);
   font-size: 9px;
@@ -272,12 +272,12 @@ button {
 
 .sayoi-dot {
   background: var(--sayoi-color);
-  border: 1px solid var(--brand-sayoi-border);
+  border: 1px solid rgba(0,0,0,0.05);
 }
 
 .akina-dot {
   background: var(--akina-color);
-  border: 1px solid var(--photo-border-soft);
+  border: 1px solid #cfcac5;
 }
 
 /* NAME EXCHANGE */
@@ -422,7 +422,7 @@ button {
 }
 
 .dialogue.akina .dialogue-speaker {
-  color: var(--dialogue-akina);
+  color: #aaa99f;
 }
 
 .dialogue-text {
@@ -434,7 +434,7 @@ button {
   margin: 35px 0;
   padding: 20px 19px;
   background: var(--pink-light);
-  color: var(--thought-text);
+  color: #766267;
   font-size: 13px;
   line-height: 2.4;
 }
@@ -496,7 +496,7 @@ button {
   position: relative;
   overflow: hidden;
   aspect-ratio: 3 / 4;
-  background: var(--photo-placeholder);
+  background: #f0e9e5;
   border: 1px solid var(--line);
   cursor: zoom-in;
 }
@@ -598,7 +598,7 @@ button {
     20px
     calc(env(safe-area-inset-bottom, 0px) + 25px);
 
-  background: var(--lightbox-bg);
+  background: rgba(38,30,32,0.94);
 }
 
 .lightbox.active {
@@ -611,7 +611,7 @@ button {
   width: auto;
   height: auto;
   object-fit: contain;
-  box-shadow: 0 5px 35px var(--lightbox-shadow);
+  box-shadow: 0 5px 35px rgba(0,0,0,0.2);
 }
 
 .lightbox-close {
@@ -626,10 +626,10 @@ button {
   align-items: center;
   justify-content: center;
 
-  border: 1px solid var(--lightbox-close-border);
+  border: 1px solid rgba(255,255,255,0.4);
   border-radius: 50%;
   background: transparent;
-  color: var(--theme-text);
+  color: white;
   font-size: 27px;
   cursor: pointer;
 }
@@ -718,8 +718,8 @@ button {
 }
 </style>
 
-<link rel="stylesheet" href="../assets/theme.css">
 <script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/theme.css">
 </head>
 
 <body>
