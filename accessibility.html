@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe9">
+  <meta name="description" content="DLaMAchic-kが大切にするアクセシビリティの理念と、創作上のイベント運営構想。">
+  <title>ACCESSIBILITY｜DLaMAchic-k</title>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" defer></script>
+  <style>
+    :root { --page-width: 900px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--theme-bg);
+      color: var(--theme-text);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.9;
+      letter-spacing: .035em;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--page-width), calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 12px max(22px, calc((100% - 1080px) / 2));
+      border-bottom: 1px solid var(--theme-line);
+    }
+    .brand { color: var(--theme-accent); text-decoration: none; font: 21px Georgia, serif; letter-spacing: .08em; }
+    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 11px; letter-spacing: .12em; }
+    .site-nav a { text-decoration: none; color: var(--theme-muted); padding: 7px 0; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--theme-accent); }
+    .page-hero { padding: clamp(58px, 9vw, 100px) 0 46px; text-align: center; }
+    .eyebrow { color: var(--theme-accent); font: 12px Georgia, serif; letter-spacing: .28em; }
+    h1 { margin: 14px 0 8px; color: var(--theme-text); font: 400 clamp(34px, 6vw, 58px)/1.2 Georgia, serif; letter-spacing: .08em; }
+    .hero-jp { margin: 0 0 28px; color: var(--theme-muted); font-size: 13px; letter-spacing: .18em; }
+    .lead { max-width: 700px; margin: 0 auto; font-size: clamp(16px, 2.4vw, 20px); }
+    .lead strong { display: block; margin-bottom: 12px; color: var(--theme-accent); font-size: 1.12em; }
+    .intro-copy { max-width: 720px; margin: 16px auto 0; font-size: 14px; }
+    .fiction-note { margin: 38px auto 0; padding: 15px 18px; max-width: 760px; border: 1px solid var(--theme-line); border-radius: 10px; background: var(--theme-surface); color: var(--theme-muted); text-align: left; font-size: 12px; }
+    main { padding-bottom: 70px; }
+    .contents { margin: 16px auto 54px; padding: 20px 24px; border: 1px solid var(--theme-line); border-radius: 12px; background: var(--theme-surface); }
+    .contents-title { margin: 0 0 12px; color: var(--theme-accent); font: 12px Georgia, serif; letter-spacing: .2em; }
+    .contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; margin: 0; padding-left: 1.5em; font-size: 13px; }
+    .contents a { text-decoration-color: var(--theme-line); text-underline-offset: 3px; }
+    .access-section { margin: 0 0 22px; padding: clamp(22px, 4vw, 34px); border: 1px solid var(--theme-line); border-radius: 14px; background: var(--theme-surface); scroll-margin-top: 20px; }
+    .section-kicker { color: var(--theme-accent); font: 11px Georgia, serif; letter-spacing: .2em; }
+    h2 { margin: 7px 0 18px; color: var(--theme-text); font-size: clamp(19px, 3vw, 24px); font-weight: 500; letter-spacing: .06em; }
+    .section-body { font-size: 14px; }
+    .section-body p { margin: 0 0 14px; }
+    .section-body p:last-child { margin-bottom: 0; }
+    .section-body ul { margin: 12px 0 0; padding-left: 1.35em; }
+    .section-body li { margin: 0 0 12px; padding-left: .2em; }
+    .section-body li:last-child { margin-bottom: 0; }
+    .section-body li strong { color: var(--theme-accent); font-weight: 600; }
+    .note { margin-top: 16px !important; padding: 13px 15px; border-left: 3px solid var(--theme-accent); background: var(--theme-surface-soft); color: var(--theme-muted); font-size: 12px; }
+    .event-label { display: inline-block; margin: 0 0 12px; padding: 4px 9px; border: 1px solid var(--theme-line); border-radius: 999px; color: var(--theme-muted); font: 10px/1.5 system-ui, sans-serif; letter-spacing: .08em; }
+    .closing { padding: 60px 18px 20px; text-align: center; }
+    .closing p { margin: 0 0 14px; font-size: 15px; }
+    .closing .promise { margin: 25px 0 8px; color: var(--theme-accent); font: italic 17px Georgia, serif; letter-spacing: .12em; }
+    .closing .signature { font: 21px Georgia, serif; letter-spacing: .08em; }
+    footer { padding: 25px 20px 36px; border-top: 1px solid var(--theme-line); color: var(--theme-muted); text-align: center; font-size: 11px; }
+    footer a { text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--theme-accent); outline-offset: 4px; }
+    @media (max-width: 650px) {
+      .site-header { gap: 8px 12px; }
+      .site-nav { flex: 1 1 100%; justify-content: space-between; gap: 4px 10px; font-size: 10px; }
+      .contents ol { grid-template-columns: 1fr; }
+      .fiction-note { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="DLaMAchic-k トップページ">DLaMAchic-k</a>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#member">MEMBER</a>
+      <a href="index.html#stories">STORIES</a>
+      <a href="index.html#fan-name">FAN NAME</a>
+      <a href="index.html#sns">SNS</a>
+      <a href="accessibility.html" aria-current="page">ACCESSIBILITY</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="eyebrow">DLaMAchic-k / ACCESSIBILITY</div>
+      <h1 id="page-title">ACCESSIBILITY</h1>
+      <p class="hero-jp">誰もが、自分らしく楽しめる場所へ。</p>
+      <div class="lead">
+        <strong>楽しむために、誰かが我慢する必要はない。</strong>
+        私たちは、一人ひとりの身体、感覚、事情、そして選択を尊重します。
+      </div>
+      <p class="intro-copy">誰もが安心して音楽を受け取れる場所を、フォークのみんなと一緒につくっていきます。</p>
+      <p class="fiction-note">※本ページは、フィクション・創作プロジェクト『DLaMAchic-k』が掲げる活動理念と、創作上のイベント運営構想をまとめたものです。現実世界でのライブ・イベント開催や、実際の相談窓口・サービスの提供を示すものではありません。</p>
+    </section>
+
+    <nav class="contents" aria-label="ページ内目次">
+      <p class="contents-title">CONTENTS</p>
+      <ol>
+        <li><a href="#principles">私たちが大切にすること</a></li>
+        <li><a href="#website">この公式サイトでの取り組み</a></li>
+        <li><a href="#mobility">車椅子・移動・待機</a></li>
+        <li><a href="#sensory">視覚・聴覚・感覚特性</a></li>
+        <li><a href="#health">体調の変動・休憩・参加後の負担</a></li>
+        <li><a href="#ticket">チケット・オンライン配信</a></li>
+        <li><a href="#contact">ご相談・お問い合わせ</a></li>
+      </ol>
+    </nav>
+
+    <section class="access-section" id="principles">
+      <div class="section-kicker">01 / PRINCIPLES</div>
+      <h2>私たちが大切にすること</h2>
+      <div class="section-body">
+        <p>DLaMAchic-kの音楽は、「Don't Leave Me Alone（ひとりぼっちにしないで）」という願いから生まれました。</p>
+        <p>そして、応援してくれる仲間を「フォーク（Folk / Fork）」と呼び、お互いに幸せを分かち合える関係を大切にしています。</p>
+        <p>誰かに義務づけられたからではなく、同じ音楽を分かち合うフォークのみんなに、心から楽しんでほしいから。</p>
+        <p>私たちは、特別な誰かのための例外対応ではなく、最初から多様な身体や感覚を持つ人が一緒にいることを前提に、環境を考えていきたいと思っています。</p>
+        <p>障がいの有無や種類、身体の状態、年齢、感覚特性は一人ひとり異なります。同じ言葉で表される状態であっても、心地よさの基準や必要な配慮は人それぞれです。</p>
+        <p>そのため、私たちは誰かを一括りにせず、一方的に「支援される側」として扱うこともなく、一人の大切な参加者として尊重します。</p>
+        <p>また、自分の身体や感覚を無理に傷つけたり、誰かの基準に合わせて我慢したりすることなく、ありのままの自分で音楽や装いを楽しめる空気を大切にしています。</p>
+      </div>
+    </section>
+
+    <section class="access-section" id="website">
+      <div class="section-kicker">02 / WEB SITE</div>
+      <h2>この公式サイトでの取り組み</h2>
+      <span class="event-label">CURRENT &amp; PLANNED</span>
+      <div class="section-body">
+        <p>まずは、みなさんが今ご覧になっているこの公式サイトから、少しずつ負担の少ない設計を目指していきます。</p>
+        <ul>
+          <li><strong>目に優しい配色・デザイン：</strong>まぶしさや光への敏感さに配慮し、柔らかな色合いや余白を大切にします。ライトモード・ダークモードを利用できます。</li>
+          <li><strong>読みやすさの工夫：</strong>文字の大きさや行間、背景とのコントラスト、スマートフォンからの閲覧性に配慮します。</li>
+          <li><strong>画像の代替テキスト（ALT）：</strong>スクリーンリーダーなどを利用する方にも情景や情報が伝わるよう、画像に適切な説明文を添えることを目指します。</li>
+          <li><strong>予期しない刺激を避ける設計：</strong>急な点滅や、自動再生される大きな音などを避け、落ち着いて閲覧できるページづくりを心がけます。</li>
+        </ul>
+        <p class="note">※サイト上の配慮は、制作状況に合わせて無理のないペースで整えていきます。実装済みの機能と今後の目標は、必要に応じて区別してご案内します。</p>
+      </div>
+    </section>
+
+    <section class="access-section" id="mobility">
+      <div class="section-kicker">03 / MOBILITY</div>
+      <h2>車椅子・移動・待機に関する方針</h2>
+      <span class="event-label">EVENT CONCEPT / 創作上の活動構想</span>
+      <div class="section-body">
+        <ul>
+          <li><strong>観覧スペースと動線：</strong>車椅子を利用する方や移動に制約のある方にも見やすく、安心して過ごせる観覧エリアを考えます。段差、スロープ、エレベーター、通路幅、多目的トイレなどの情報を事前に確認できる環境を目指します。</li>
+          <li><strong>長時間の待機・立ちっぱなしを避ける工夫：</strong>行列や長時間の立位が負担になる方のために、時間指定の案内や座って待機できる場所などを検討します。</li>
+          <li><strong>同伴者・介助者への配慮：</strong>必要な方が同伴者や介助者と一緒に安心して観覧・移動できるよう、座席や案内動線を考えます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="access-section" id="sensory">
+      <div class="section-kicker">04 / SENSORY</div>
+      <h2>視覚・聴覚・感覚特性への配慮</h2>
+      <span class="event-label">EVENT CONCEPT / 創作上の活動構想</span>
+      <div class="section-body">
+        <p>聴く人の耳や身体に無理を強いず、心地よく音楽を届けることも、DLaMAchic-kの表現の一部です。</p>
+        <ul>
+          <li><strong>情報保障：</strong>字幕や文字情報の提供、MCや楽曲の内容が伝わる案内資料、手話通訳など、複数の方法で情報を受け取れる環境を目指します。</li>
+          <li><strong>光・音・演出の事前案内：</strong>強い光、点滅（フラッシュ）、大きな重低音や急な音の変化がある場合は、あらかじめ内容やタイミングの目安を案内します。</li>
+          <li><strong>感覚刺激を避けられる空間：</strong>音や光がつらくなったときに一時的に移動できる、静かで明かりを落とした休憩スペース（クワイエットスペース）の設置を構想しています。</li>
+          <li><strong>香りへの配慮：</strong>香水や柔軟剤などの香りに敏感な方もいることを踏まえ、来場者同士が互いに過ごしやすい環境をつくるための呼びかけを検討します。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="access-section" id="health">
+      <div class="section-kicker">05 / WELLBEING</div>
+      <h2>体調の変動・休憩・参加後の負担への配慮</h2>
+      <span class="event-label">EVENT CONCEPT / 創作上の活動構想</span>
+      <div class="section-body">
+        <p>体調や身体の状態によっては、活動中だけでなく、その後に症状が現れたり、強まったりすることがあります。また、日や時間によって参加できる範囲が変わることもあります。</p>
+        <p>そのため、会場で過ごす時間だけでなく、移動や待機、帰宅後や翌日以降の身体への負担まで考えることが大切だと考えています。</p>
+        <ul>
+          <li><strong>直前の予定変更・欠席への理解：</strong>体調や身体の状態、その他さまざまな事情によって、当日・直前まで参加を決められないことや、予定を変更せざるを得ないことがあります。私たちは、参加できなかったことを理由に、誰かを責めたり、参加への意欲を疑ったりしません。</li>
+          <li><strong>途中入退場・再入場・休憩：</strong>必要なときに席を外したり、休憩したりできる柔軟な環境を目指します。横になって休める静かなスペースの確保も目標のひとつです。</li>
+          <li><strong>参加後の負担も見据えた設計：</strong>過度な拘束時間を避け、移動・待機・参加中の活動から帰宅後まで、身体への負担を考慮したスケジュールを検討します。</li>
+          <li><strong>それぞれに合った参加方法：</strong>すべての人に同じ参加の仕方を求めず、一人ひとりが自分の状態に合わせて選べる方法を大切にします。</li>
+        </ul>
+        <p class="note">※参加への理解と、チケットの変更・キャンセル・返金などの金銭的な取り扱いは別のものとして考えます。具体的な条件が必要となる場合は、開催条件や販売規定に基づいて、あらかじめ明確にご案内する方針です。</p>
+      </div>
+    </section>
+
+    <section class="access-section" id="ticket">
+      <div class="section-kicker">06 / TICKETS &amp; STREAMING</div>
+      <h2>チケット・オンライン配信</h2>
+      <span class="event-label">EVENT CONCEPT / 創作上の活動構想</span>
+      <div class="section-body">
+        <p>会場に足を運ぶことが難しいときや、その日は休むことを選んだときにも、同じ音楽を分かち合える選択肢を残しておきたいと考えています。</p>
+        <ul>
+          <li><strong>事前情報の可視化：</strong>チケット購入前に、会場設備・座席の特徴・光や音の傾向・休憩場所などの情報を確認できる仕組みを目指します。</li>
+          <li><strong>配信・アーカイブの工夫：</strong>オンライン配信や、慌てず自分のペースで見返せるアーカイブ視聴を大切にします。字幕対応や、音量・明るさを調整しやすい視聴環境も検討します。</li>
+          <li><strong>行けなかった日にも残る余白：</strong>現地参加ができなくても、写真や文字レポート、落ち着いて読めるお知らせなどを通して、同じ時間の余韻を分け合える発信を大切にします。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="access-section" id="contact">
+      <div class="section-kicker">07 / COMMUNICATION</div>
+      <h2>ご相談・お問い合わせ</h2>
+      <span class="event-label">EVENT CONCEPT / 創作上の活動構想</span>
+      <div class="section-body">
+        <p>必要な配慮は、一人ひとり異なります。だからこそ、決められた方法を一方的に当てはめるのではなく、それぞれの希望や事情を尊重する姿勢を大切にしたいと考えています。</p>
+        <ul>
+          <li><strong>過度な説明や証明を求めない姿勢：</strong>必要な配慮を相談する際に、遠慮や負い目を感じなくて済むよう、不必要な詳細説明や証明の負担をできる限りかけない窓口づくりを目指します。</li>
+          <li><strong>誠実なご説明：</strong>会場や状況によって、実現できることと難しいことを曖昧にせず、誠実にお伝えしたうえで、一緒に無理のない選択肢を考えます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="DLaMAchic-kからのメッセージ">
+      <p>すべての人を同じ方法に合わせるのではなく、一人ひとりに合った方法で、同じ音楽を楽しめるように。</p>
+      <p>今日も、これからも。誰もが安心して帰ってこられる場所を、みんなで育てていけたら嬉しいです。</p>
+      <p class="promise">Don't Leave Me Alone.</p>
+      <p class="signature">DLaMAchic-k</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="index.html">← TOP PAGE</a>
+    <p>© DLaMAchic-k</p>
+  </footer>
+</body>
+</html>
