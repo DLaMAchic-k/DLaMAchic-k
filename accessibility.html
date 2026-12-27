@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -22,6 +23,7 @@
     }
     a { color: inherit; }
     .wrap { width: min(var(--page-width), calc(100% - 44px)); margin-inline: auto; }
+
     .site-header {
       min-height: 76px;
       display: flex;
@@ -32,54 +34,294 @@
       padding: 12px max(22px, calc((100% - 1080px) / 2));
       border-bottom: 1px solid var(--theme-line);
     }
-    .brand { color: var(--theme-accent); text-decoration: none; font: 21px Georgia, serif; letter-spacing: .08em; }
-    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 11px; letter-spacing: .12em; }
-    .site-nav a { text-decoration: none; color: var(--theme-muted); padding: 7px 0; }
-    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--theme-accent); }
-    .page-hero { padding: clamp(58px, 9vw, 100px) 0 46px; text-align: center; }
-    .eyebrow { color: var(--theme-accent); font: 12px Georgia, serif; letter-spacing: .28em; }
-    h1 { margin: 14px 0 8px; color: var(--theme-text); font: 400 clamp(34px, 6vw, 58px)/1.2 Georgia, serif; letter-spacing: .08em; }
-    .hero-jp { margin: 0 0 28px; color: var(--theme-muted); font-size: 13px; letter-spacing: .18em; }
-    .lead { max-width: 700px; margin: 0 auto; font-size: clamp(16px, 2.4vw, 20px); }
-    .lead strong { display: block; margin-bottom: 12px; color: var(--theme-accent); font-size: 1.12em; }
-    .intro-copy { max-width: 720px; margin: 16px auto 0; font-size: 14px; }
-    .fiction-note { margin: 38px auto 0; padding: 15px 18px; max-width: 760px; border: 1px solid var(--theme-line); border-radius: 10px; background: var(--theme-surface); color: var(--theme-muted); text-align: left; font-size: 12px; }
+
+    .brand {
+      color: var(--theme-accent);
+      text-decoration: none;
+      font: 21px Georgia, serif;
+      letter-spacing: .08em;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--theme-muted);
+      padding: 7px 0;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+      color: var(--theme-accent);
+    }
+
+    .page-hero {
+      padding: clamp(58px, 9vw, 100px) 0 46px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--theme-accent);
+      font: 12px Georgia, serif;
+      letter-spacing: .28em;
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      color: var(--theme-text);
+      font: 400 clamp(34px, 6vw, 58px)/1.2 Georgia, serif;
+      letter-spacing: .08em;
+    }
+
+    .hero-jp {
+      margin: 0 0 28px;
+      color: var(--theme-muted);
+      font-size: 13px;
+      letter-spacing: .18em;
+    }
+
+    .lead {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: clamp(16px, 2.4vw, 20px);
+    }
+
+    .lead strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--theme-accent);
+      font-size: 1.12em;
+    }
+
+    .intro-copy {
+      max-width: 720px;
+      margin: 16px auto 0;
+      font-size: 14px;
+    }
+
+    .fiction-note {
+      margin: 38px auto 0;
+      padding: 15px 18px;
+      max-width: 760px;
+      border: 1px solid var(--theme-line);
+      border-radius: 10px;
+      background: var(--theme-surface);
+      color: var(--theme-muted);
+      text-align: left;
+      font-size: 12px;
+    }
+
     main { padding-bottom: 70px; }
-    .contents { margin: 16px auto 54px; padding: 20px 24px; border: 1px solid var(--theme-line); border-radius: 12px; background: var(--theme-surface); }
-    .contents-title { margin: 0 0 12px; color: var(--theme-accent); font: 12px Georgia, serif; letter-spacing: .2em; }
-    .contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; margin: 0; padding-left: 1.5em; font-size: 13px; }
-    .contents a { text-decoration-color: var(--theme-line); text-underline-offset: 3px; }
-    .access-section { margin: 0 0 22px; padding: clamp(22px, 4vw, 34px); border: 1px solid var(--theme-line); border-radius: 14px; background: var(--theme-surface); scroll-margin-top: 20px; }
-    .section-kicker { color: var(--theme-accent); font: 11px Georgia, serif; letter-spacing: .2em; }
-    h2 { margin: 7px 0 18px; color: var(--theme-text); font-size: clamp(19px, 3vw, 24px); font-weight: 500; letter-spacing: .06em; }
+
+    .contents {
+      margin: 16px auto 54px;
+      padding: 20px 24px;
+      border: 1px solid var(--theme-line);
+      border-radius: 12px;
+      background: var(--theme-surface);
+    }
+
+    .contents-title {
+      margin: 0 0 12px;
+      color: var(--theme-accent);
+      font: 12px Georgia, serif;
+      letter-spacing: .2em;
+    }
+
+    .contents ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 26px;
+      margin: 0;
+      padding-left: 1.5em;
+      font-size: 13px;
+    }
+
+    .contents a {
+      text-decoration-color: var(--theme-line);
+      text-underline-offset: 3px;
+    }
+
+    .access-section {
+      margin: 0 0 22px;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--theme-line);
+      border-radius: 14px;
+      background: var(--theme-surface);
+      scroll-margin-top: 20px;
+    }
+
+    .section-kicker {
+      color: var(--theme-accent);
+      font: 11px Georgia, serif;
+      letter-spacing: .2em;
+    }
+
+    h2 {
+      margin: 7px 0 18px;
+      color: var(--theme-text);
+      font-size: clamp(19px, 3vw, 24px);
+      font-weight: 500;
+      letter-spacing: .06em;
+    }
+
     .section-body { font-size: 14px; }
     .section-body p { margin: 0 0 14px; }
     .section-body p:last-child { margin-bottom: 0; }
     .section-body ul { margin: 12px 0 0; padding-left: 1.35em; }
     .section-body li { margin: 0 0 12px; padding-left: .2em; }
     .section-body li:last-child { margin-bottom: 0; }
-    .section-body li strong { color: var(--theme-accent); font-weight: 600; }
-    .note { margin-top: 16px !important; padding: 13px 15px; border-left: 3px solid var(--theme-accent); background: var(--theme-surface-soft); color: var(--theme-muted); font-size: 12px; }
-    .event-label { display: inline-block; margin: 0 0 12px; padding: 4px 9px; border: 1px solid var(--theme-line); border-radius: 999px; color: var(--theme-muted); font: 10px/1.5 system-ui, sans-serif; letter-spacing: .08em; }
-    .closing { padding: 60px 18px 20px; text-align: center; }
-    .closing p { margin: 0 0 14px; font-size: 15px; }
-    .closing .promise { margin: 25px 0 8px; color: var(--theme-accent); font: italic 17px Georgia, serif; letter-spacing: .12em; }
-    .closing .signature { font: 21px Georgia, serif; letter-spacing: .08em; }
-    footer { padding: 25px 20px 36px; border-top: 1px solid var(--theme-line); color: var(--theme-muted); text-align: center; font-size: 11px; }
+
+    .section-body li strong {
+      color: var(--theme-accent);
+      font-weight: 600;
+    }
+
+    .note {
+      margin-top: 16px !important;
+      padding: 13px 15px;
+      border-left: 3px solid var(--theme-accent);
+      background: var(--theme-surface-soft);
+      color: var(--theme-muted);
+      font-size: 12px;
+    }
+
+    .event-label {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 4px 9px;
+      border: 1px solid var(--theme-line);
+      border-radius: 999px;
+      color: var(--theme-muted);
+      font: 10px/1.5 system-ui, sans-serif;
+      letter-spacing: .08em;
+    }
+
+    .closing {
+      padding: 60px 18px 20px;
+      text-align: center;
+    }
+
+    .closing p {
+      margin: 0 0 14px;
+      font-size: 15px;
+    }
+
+    .closing .promise {
+      margin: 25px 0 8px;
+      color: var(--theme-accent);
+      font: italic 17px Georgia, serif;
+      letter-spacing: .12em;
+    }
+
+    .closing .signature {
+      font: 21px Georgia, serif;
+      letter-spacing: .08em;
+    }
+
+    footer {
+      padding: 25px 20px 36px;
+      border-top: 1px solid var(--theme-line);
+      color: var(--theme-muted);
+      text-align: center;
+      font-size: 11px;
+    }
+
     footer a { text-decoration: none; }
-    :focus-visible { outline: 3px solid var(--theme-accent); outline-offset: 4px; }
+
+    :focus-visible {
+      outline: 3px solid var(--theme-accent);
+      outline-offset: 4px;
+    }
+
     @media (max-width: 650px) {
-      .site-header { gap: 8px 12px; }
-      .site-nav { flex: 1 1 100%; justify-content: space-between; gap: 4px 10px; font-size: 10px; }
+      .site-header {
+        gap: 8px 12px;
+        align-items: center;
+      }
+
+      .site-nav {
+        flex: 1 1 100%;
+        justify-content: space-between;
+        gap: 4px 10px;
+        font-size: 10px;
+      }
+
       .contents ol { grid-template-columns: 1fr; }
       .fiction-note { font-size: 11px; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* Responsive header: keep navigation clear of the theme toggle. */
+    .site-header > .brand {
+      order: 1;
+      flex: 0 0 auto;
+    }
+
+    .site-header > .site-nav {
+      order: 2;
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: flex-end;
+    }
+
+    .site-header > .theme-toggle {
+      position: static;
+      top: auto;
+      right: auto;
+      transform: none;
+      order: 3;
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    @media (max-width: 650px) {
+      .site-header {
+        align-items: center;
+        gap: 8px 12px;
+      }
+
+      .site-header > .brand {
+        order: 1;
+      }
+
+      .site-header > .theme-toggle {
+        order: 2;
+      }
+
+      .site-header > .site-nav {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: space-between;
+        column-gap: 8px;
+        row-gap: 4px;
+      }
+
+      /* Balance the opening statement on narrow screens. */
+      .lead strong {
+        font-size: 1.04em;
+        letter-spacing: .01em;
+        text-wrap: balance;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="DLaMAchic-k トップページ">DLaMAchic-k</a>
+
     <nav class="site-nav" aria-label="メインナビゲーション">
       <a href="index.html#about">ABOUT</a>
       <a href="index.html#member">MEMBER</a>
@@ -95,11 +337,14 @@
       <div class="eyebrow">DLaMAchic-k / ACCESSIBILITY</div>
       <h1 id="page-title">ACCESSIBILITY</h1>
       <p class="hero-jp">誰もが、自分らしく楽しめる場所へ。</p>
+
       <div class="lead">
         <strong>楽しむために、誰かが我慢する必要はない。</strong>
         私たちは、一人ひとりの身体、感覚、事情、そして選択を尊重します。
       </div>
+
       <p class="intro-copy">誰もが安心して音楽を受け取れる場所を、フォークのみんなと一緒につくっていきます。</p>
+
       <p class="fiction-note">※本ページは、フィクション・創作プロジェクト『DLaMAchic-k』が掲げる活動理念と、創作上のイベント運営構想をまとめたものです。現実世界でのライブ・イベント開催や、実際の相談窓口・サービスの提供を示すものではありません。</p>
     </section>
 
@@ -232,3 +477,4 @@
   </footer>
 </body>
 </html>
+
