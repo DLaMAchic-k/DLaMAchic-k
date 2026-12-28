@@ -258,6 +258,16 @@
       outline: 3px solid var(--rose-deep);
       outline-offset: 3px;
     }
+    /* Dark mode: keep the artist portrait frame in the site's night palette. */
+    html[data-theme="dark"] .artist-lightbox {
+      border-color: #394456;
+      background: #202838;
+    }
+    html[data-theme="dark"] .artist-lightbox-close {
+      border-color: #75677a;
+      background: #252f40;
+      color: #e2a6bd;
+    }
 
     .member-color {
       display: inline-flex;
@@ -717,7 +727,7 @@
     </section>
 
     <figure class="duo-visual" aria-label="紗宵と暁那の2ショット">
-      <img src="images/sayoaki-together.webp" alt="黒いソファに並んで座り、紗宵が暁那を優しく抱き寄せている二人の写真。背景にはシャンデリアと花々が見える。" decoding="async">
+      <img src="dlamachic-k_duo.png" alt="ソファで寄り添う紗宵と暁那">
     </figure>
 
     <section class="about" id="about">
@@ -774,7 +784,6 @@
           <figcaption>OFFICIAL ARTIST VISUAL</figcaption>
         </figure>
 
-
         <div class="member-grid">
           <article class="member-card">
             <button class="portrait-button" type="button"
@@ -782,7 +791,7 @@
                     data-full-alt="紗宵の全身アーティスト写真。ミントグリーンのボブヘアにピンクの花飾りを着け、黒とピンクのステージ衣装をまとっている。"
                     aria-label="紗宵の全身アーティスト写真を拡大表示">
               <span class="portrait has-photo">
-                <img src="images/sayoi-profile.webp" alt="紗宵のバストアップアーティスト写真。ミントグリーンの髪にピンクの花飾りを着け、黒とピンクの衣装をまとっている。" decoding="async">
+                <img src="sayoi.PNG" alt="紗宵のバストアップアーティスト写真">
               </span>
             </button>
 
@@ -819,7 +828,7 @@
                     data-full-alt="暁那の全身アーティスト写真。銀白色のボブヘアに黒いカチューシャとリボンを着け、黒と白のステージ衣装をまとっている。"
                     aria-label="暁那の全身アーティスト写真を拡大表示">
               <span class="portrait has-photo">
-                <img src="images/akina-profile.webp" alt="暁那のバストアップアーティスト写真。銀白色の髪に黒いカチューシャとリボンを着け、黒と白の衣装をまとっている。" decoding="async">
+                <img src="akina.png" alt="暁那のバストアップアーティスト写真">
               </span>
             </button>
 
