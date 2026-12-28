@@ -25,3 +25,15 @@ and to the story index on the top page. Story pages load shared assets from `../
 This archive contains the files included in the uploaded package. The referenced character
 images (`sayoi.PNG` and `akina.png`) are not included in this ZIP, so retain the corresponding
 image files in the site root when deploying if they are part of the existing hosted site.
+
+
+## Artist visuals
+All six official artist images are stored in `images/` as WebP:
+- `sayoi-profile.webp` — Sayoi bust-up profile photo
+- `akina-profile.webp` — Akina bust-up profile photo
+- `sayoaki-artist-main.webp` — paired full-body unit key visual
+- `sayoaki-together.webp` — paired horizontal photo
+- `sayoi-artist-full.webp` — Sayoi full-body artist photo
+- `akina-artist-full.webp` — Akina full-body artist photo
+
+On the top page, the horizontal paired photo appears in the hero area and the paired full-body key visual appears in the MEMBER section. Select either member's bust-up portrait to open the corresponding full-body visual. The SS pages use the same WebP profile portraits for their character images. The image viewer supports the close button, backdrop click, Escape key, and returns keyboard focus to the portrait button when closed.
