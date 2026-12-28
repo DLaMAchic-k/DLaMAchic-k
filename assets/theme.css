@@ -409,3 +409,77 @@ body > header.wrap > .theme-toggle {
   }
 }
 
+
+
+/* =========================================
+   Short story page navigation
+   ========================================= */
+.ss-navigation {
+  width: min(100% - 36px, 760px);
+  margin: 42px auto 56px;
+  padding-top: 25px;
+  border-top: 1px solid var(--theme-line);
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  letter-spacing: .04em;
+}
+.ss-navigation-heading {
+  margin: 0 0 16px;
+  color: var(--theme-accent);
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-align: center;
+}
+.ss-navigation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ss-navigation-link {
+  display: flex;
+  min-height: 92px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 13px 15px;
+  border: 1px solid var(--theme-line);
+  border-radius: 10px;
+  background: var(--theme-surface);
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease, background-color .18s ease;
+}
+.ss-navigation-link:hover {
+  border-color: var(--theme-accent);
+  background: var(--theme-surface-soft);
+  transform: translateY(-2px);
+}
+.ss-navigation-link:focus-visible {
+  outline: 3px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+.ss-navigation-link.center {
+  align-items: center;
+  text-align: center;
+  background: var(--theme-accent-soft);
+}
+.ss-navigation-direction {
+  color: var(--theme-accent);
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+.ss-navigation-title {
+  color: var(--theme-text);
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.ss-navigation-link.center .ss-navigation-title {
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .ss-navigation { margin: 32px auto 42px; }
+  .ss-navigation-grid { gap: 7px; }
+  .ss-navigation-link { min-height: 84px; padding: 10px 8px; }
+  .ss-navigation-title { font-size: 11px; }
+  .ss-navigation-direction { font-size: 8px; }
+}
