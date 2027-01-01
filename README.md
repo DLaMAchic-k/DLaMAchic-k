@@ -5,6 +5,7 @@
 - `ss/name-exchange.html` — short story 01
 - `ss/opening-five-minutes.html` — short story 02
 - `ss/first-sweet-juice.html` — short story 03
+- `ss/ss04-delicious-beyond.html` — short story 04
 - `accessibility.html` — accessibility information page
 - `assets/theme.css` — shared light/dark palette, component overrides, and story navigation
 - `assets/theme.js` — shared theme initialization, persistence, and accessible toggle
