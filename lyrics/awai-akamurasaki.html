@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe9">
+  <meta name="description" content="DLaMAchic-k『淡い赤紫』歌詞・クレジット情報。">
+  <title>淡い赤紫｜LYRICS｜DLaMAchic-k</title>
+  <link rel="stylesheet" href="../assets/theme.css">
+  <script src="../assets/theme.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--theme-bg);
+      color: var(--theme-text);
+      font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      line-height: 2.1;
+      letter-spacing: 0.06em;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      padding: 25px 15px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--theme-line);
+      background: var(--theme-surface);
+    }
+    .site-logo {
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      color: var(--theme-text);
+    }
+    .site-logo span {
+      display: block;
+      margin-top: 2px;
+      color: var(--theme-muted);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+    }
+
+    .page {
+      width: min(100% - 36px, 700px);
+      margin: 0 auto;
+      padding-bottom: 64px;
+    }
+
+    .hero {
+      padding: 64px 0 36px;
+      text-align: center;
+    }
+    .hero-en {
+      color: var(--theme-accent);
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.34em;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(26px, 6vw, 40px);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--theme-text);
+    }
+    .hero-sub {
+      color: var(--theme-muted);
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+    }
+    .hero-line {
+      width: 46px;
+      height: 1px;
+      margin: 26px auto 0;
+      background: var(--theme-accent);
+      opacity: 0.7;
+    }
+
+    .credits-card {
+      margin: 0 auto 48px;
+      padding: 22px 24px;
+      max-width: 420px;
+      background: var(--theme-surface);
+      border: 1px solid var(--theme-line);
+      border-radius: 12px;
+      box-shadow: 0 5px 22px var(--theme-shadow);
+    }
+    .credits-card dl {
+      display: grid;
+      grid-template-columns: 106px 1fr;
+      gap: 8px 14px;
+      margin: 0;
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 12px;
+    }
+    .credits-card dt {
+      color: var(--theme-accent);
+      letter-spacing: 0.08em;
+    }
+    .credits-card dd {
+      margin: 0;
+      color: var(--theme-muted);
+    }
+
+    .lyrics-sheet {
+      padding: clamp(30px, 6vw, 52px) clamp(22px, 5vw, 46px);
+      background: var(--theme-surface);
+      border: 1px solid var(--theme-line);
+      border-top: 3px solid var(--theme-accent);
+      border-radius: 14px;
+      box-shadow: 0 8px 26px var(--theme-shadow);
+      text-align: center;
+    }
+    .lyric-block {
+      margin: 0 0 2.3em;
+    }
+    .lyric-block:last-child {
+      margin-bottom: 0;
+    }
+    .section-tag {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--theme-accent);
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+    }
+    .lyric-lines {
+      margin: 0 0 1.2em;
+      font-size: clamp(14px, 2.4vw, 15.5px);
+      line-height: 2.3;
+    }
+    .lyric-lines:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-link-wrap {
+      margin: 40px 0 0;
+      text-align: center;
+    }
+    .story-link {
+      display: inline-block;
+      padding: 12px 28px;
+      border: 1px solid var(--theme-accent);
+      border-radius: 999px;
+      background: var(--theme-accent-soft);
+      color: var(--theme-text);
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .story-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px var(--theme-shadow);
+    }
+
+    .site-footer {
+      padding: 34px 15px 46px;
+      border-top: 1px solid var(--theme-line);
+      text-align: center;
+      background: var(--theme-surface);
+    }
+    .back-link {
+      display: inline-block;
+      padding: 9px 23px;
+      border: 1px solid var(--theme-accent);
+      color: var(--theme-accent);
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+    .footer-logo {
+      margin-top: 24px;
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+    }
+    .copyright {
+      margin-top: 6px;
+      color: var(--theme-muted);
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-size: 9px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="../index.html" class="site-logo">
+      DLaMAchic-k
+      <span>OFFICIAL SITE</span>
+    </a>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-en">DLaMAchic-k / LYRICS</div>
+      <h1>淡い赤紫</h1>
+      <div class="hero-sub">SAYOI × AKINA</div>
+      <div class="hero-line"></div>
+    </section>
+
+    <section class="credits-card" aria-label="楽曲クレジット">
+      <dl>
+        <dt>Vocal</dt><dd>紗宵・暁那</dd>
+        <dt>Lyrics</dt><dd>紗宵</dd>
+        <dt>Music</dt><dd>Riri</dd>
+        <dt>Arrangement</dt><dd>Maho / Riri</dd>
+      </dl>
+    </section>
+
+    <article class="lyrics-sheet" aria-label="淡い赤紫の歌詞">
+      <section class="lyric-block">
+        <span class="section-tag">VERSE 1</span>
+        <p class="lyric-lines">
+          あなたがあたしの色を教えてくれた<br>
+          あの日からずっと追いかけてる<br>
+          淡い赤紫の残像<br>
+          鏡の向こうに揺れている
+        </p>
+        <p class="lyric-lines">
+          香りだけじゃない<br>
+          言葉も仕草も表情も<br>
+          あなたのすべてを身に纏って<br>
+          あたしは少しずつ変わっていく
+        </p>
+      </section>
+
+      <section class="lyric-block">
+        <span class="section-tag">PRE-CHORUS 1</span>
+        <p class="lyric-lines">
+          ひとりじめしたい<br>
+          エゴが暴れてたまらない<br>
+          ねえ、あたしってこんなに<br>
+          綺麗な色をしていたの？
+        </p>
+      </section>
+
+      <section class="lyric-block">
+        <span class="section-tag">CHORUS 1</span>
+        <p class="lyric-lines">
+          淡い赤紫に染めて<br>
+          あなたの深いところまで<br>
+          あたしの色に染まってよ<br>
+          あなたの色にも染めてほしい
+        </p>
+        <p class="lyric-lines">
+          甘くて苦い　この感情<br>
+          もう戻れないほど惹かれてる<br>
+          あたしなんてとうの昔に<br>
+          あなたに堕ちてる　狂ってる
+        </p>
+      </section>
+
+      <section class="lyric-block">
+        <span class="section-tag">VERSE 2</span>
+        <p class="lyric-lines">
+          美しい花を咲かせた<br>
+          あたしが口づけして水を与えた<br>
+          大切に育てたその花の<br>
+          蜜があたしを惹きつける
+        </p>
+        <p class="lyric-lines">
+          あなたの吐息ひとつさえ<br>
+          セクシーでたまらない<br>
+          こんなに甘く愛されたら<br>
+          あなたじゃなきゃだめになる
+        </p>
+      </section>
+
+      <section class="lyric-block">
+        <span class="section-tag">PRE-CHORUS 2</span>
+        <p class="lyric-lines">
+          あたしの虜になるのを<br>
+          おそれないで<br>
+          あたしはもうとっくに<br>
+          あなたに夢中なんだから
+        </p>
+      </section>
+
+      <section class="lyric-block">
+        <span class="section-tag">CHORUS 2</span>
+        <p class="lyric-lines">
+          淡い赤紫に溶けて<br>
+          境界線をなくすほどに<br>
+          あなたの色を抱きしめて<br>
+          あたしの色も受け取って
+        </p>
+        <p class="lyric-lines">
+          甘くて苦い　この感情<br>
+          誰にも譲れないくらい<br>
+          あなたの名前を呼ぶたびに<br>
+          もっと欲しくなる　もっと好きになる
+        </p>
+      </section>
+
+      <section class="lyric-block">
+        <span class="section-tag">BRIDGE</span>
+        <p class="lyric-lines">
+          どんなふうに愛したら<br>
+          あなたの記憶に残る？<br>
+          あなたの心　何も見えない<br>
+          あたしの心は見透かすくせに
+        </p>
+        <p class="lyric-lines">
+          責任とって<br>
+          あたしだけを見なさいよ？
+        </p>
+      </section>
+
+      <section class="lyric-block">
+        <span class="section-tag">FINAL CHORUS</span>
+        <p class="lyric-lines">
+          淡い赤紫に染まって<br>
+          ふたりの色を咲かせよう<br>
+          あたしの色も　あなたの色も<br>
+          どちらも消さずに重ねて
+        </p>
+        <p class="lyric-lines">
+          あなたに甘やかされたが最後<br>
+          もう独りになんて戻れない<br>
+          あたしはあなたに堕ちてる<br>
+          あなたもあたしに堕ちてよ
+        </p>
+      </section>
+
+      <section class="lyric-block">
+        <span class="section-tag">OUTRO</span>
+        <p class="lyric-lines">
+          淡い赤紫<br>
+          ふたりだけの色<br>
+          何度でも咲き誇る<br>
+          あなたにまた逢いたい
+        </p>
+      </section>
+    </article>
+
+    <div class="story-link-wrap">
+      <a class="story-link" href="../ss/same-song-different-breath.html">
+        ← SS05『同じ歌、ちがう呼吸。』を読む
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="back-link" href="../index.html">BACK TO OFFICIAL SITE</a>
+    <div class="footer-logo">DLaMAchic-k</div>
+    <div class="copyright">© DLaMAchic-k. All Rights Reserved.</div>
+  </footer>
+</body>
+</html>
