@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe9">
+<title>同じ歌、ちがう呼吸。｜DLaMAchic-k</title>
+<style>
+
+:root {
+  --cream: #fbf7f1;
+  --ivory: #fffdf9;
+  --pink: #e7b8c7;
+  --pink-light: #f6e5e9;
+  --pink-dark: #b97891;
+  --text: #51494a;
+  --sub-text: #918486;
+  --line: #eadfe0;
+  --sayoi-color: #E986B5;
+  --akina-color: #F4F4F0;
+
+  --font-serif: "Noto Serif JP", "Yu Mincho",
+                "Hiragino Mincho ProN", serif;
+  --font-sans: "Noto Sans JP", "Yu Gothic",
+               "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--font-serif);
+  line-height: 2.15;
+  letter-spacing: 0.055em;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  width: min(100% - 36px, 760px);
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.site-header {
+  padding: 25px 15px 18px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+}
+
+.site-logo span {
+  display: block;
+  margin-top: 2px;
+  color: var(--sub-text);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+/* MOBILE MEMBER BAR */
+
+.mobile-member-bar {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .mobile-member-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 7px);
+    padding-right: 12px;
+    padding-bottom: 7px;
+    padding-left: 12px;
+    background: rgba(255,253,249,0.96);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(80,50,55,0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .mini-member {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .mini-member img {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+
+  .mini-member-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+
+  .mini-member-name {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .mini-member-en {
+    color: var(--sub-text);
+    font-family: var(--font-sans);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* HERO */
+
+.hero {
+  padding: 65px 0 35px;
+  text-align: center;
+}
+
+.hero-en {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+}
+
+.hero h1 {
+  margin: 13px 0 8px;
+  font-size: clamp(18px, 5vw, 34px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.hero-sub {
+  color: var(--sub-text);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.hero-line {
+  width: 45px;
+  height: 1px;
+  margin: 28px auto 0;
+  background: var(--pink);
+}
+
+/* MEMBER PHOTOS */
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 30px auto 0;
+}
+
+.member-card {
+  min-width: 0;
+  text-align: center;
+}
+
+.member-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #f0e9e5;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.member-photo:hover img {
+  transform: scale(1.035);
+}
+
+.photo-hint {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  padding: 3px 8px;
+  background: rgba(255,253,249,0.88);
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.member-name {
+  margin: 15px 0 0;
+  font-size: clamp(19px, 4vw, 24px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.member-en {
+  margin-top: -2px;
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+}
+
+.member-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.color-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.sayoi-dot {
+  background: var(--sayoi-color);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.akina-dot {
+  background: var(--akina-color);
+  border: 1px solid #cfcac5;
+}
+
+/* INTRO CARD */
+
+.promise {
+  margin: 48px 0 55px;
+  padding: 28px 18px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.promise-label {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: .3em;
+}
+
+.promise-main {
+  margin: 12px 0 8px;
+  font-size: clamp(18px, 4vw, 23px);
+  letter-spacing: .12em;
+}
+
+.promise-sub {
+  margin: 0;
+  color: var(--sub-text);
+  font-size: 11px;
+}
+
+/* STORY */
+
+.story {
+  padding: 0 9px;
+}
+
+.story-heading {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.story-heading span {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+.story-heading h2 {
+  margin: 7px 0;
+  font-size: clamp(15px, 4.5vw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.story-body {
+  font-size: 14px;
+  line-height: 2.5;
+  overflow-wrap: anywhere;
+}
+
+.story-body p {
+  margin: 0 0 1.7em;
+}
+
+/* DIALOGUE WITH AVATARS */
+
+.story-body .dialogue {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0 0 1.5em;
+  padding: 0;
+  border: none;
+}
+
+.dialogue-avatar {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
+.dialogue-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialogue-speaker {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.dialogue.sayoi .dialogue-speaker {
+  color: var(--sayoi-color);
+}
+
+.dialogue.akina .dialogue-speaker {
+  color: #aaa99f;
+}
+
+.dialogue-text {
+  margin: 0 !important;
+  line-height: 2.3;
+}
+
+/* INNER THOUGHT (AKINA) */
+
+.story-body .inner-thought {
+  margin: 35px 0;
+  padding: 20px 22px;
+  background: var(--theme-surface-soft, var(--pink-light));
+  border-left: 3px solid var(--theme-accent, var(--pink-dark));
+  color: var(--theme-text, #62585c);
+  font-size: 13px;
+  line-height: 2.35;
+}
+
+.story-body .inner-thought p {
+  margin: 0 0 0.7em;
+}
+
+.story-body .inner-thought p:last-child {
+  margin-bottom: 0;
+}
+
+/* LYRIC QUOTE */
+
+.story-body .lyric-quote {
+  margin: 26px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--theme-line, var(--line));
+  background: var(--theme-surface-soft, #f7f1ec);
+  color: var(--theme-accent, var(--pink-dark));
+  font-size: 13.5px;
+  text-align: center;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+}
+
+.story-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 45px 0;
+  color: var(--pink-dark);
+  font-size: 12px;
+}
+
+.story-divider::before,
+.story-divider::after {
+  content: "";
+  width: 35px;
+  height: 1px;
+  background: var(--line);
+}
+
+/* SONG DATA CARD */
+
+.song-data {
+  margin: 56px 0 18px;
+  padding: 28px 24px;
+  background: var(--theme-surface, var(--ivory));
+  border: 1px solid var(--theme-line, var(--line));
+  border-top: 3px solid var(--theme-accent, var(--pink-dark));
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 22px var(--theme-shadow, rgba(48,35,42,.07));
+}
+
+.song-data-label {
+  color: var(--theme-accent, var(--pink-dark));
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+.song-data-title {
+  margin: 10px 0 18px;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--theme-text, var(--text));
+}
+
+.song-data-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 18px;
+  max-width: 310px;
+  margin: 0 auto;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.song-data-list dt {
+  color: var(--theme-accent, var(--pink-dark));
+  letter-spacing: 0.08em;
+}
+
+.song-data-list dd {
+  margin: 0;
+  color: var(--theme-muted, var(--sub-text));
+}
+
+.lyrics-link {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 10px 26px;
+  border: 1px solid var(--theme-accent, var(--pink-dark));
+  border-radius: 999px;
+  color: var(--theme-accent, var(--pink-dark));
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  transition: background-color 0.25s;
+}
+
+.lyrics-link:hover {
+  background: var(--theme-accent-soft, var(--pink-light));
+}
+
+/* SYMMETRY PHOTO */
+
+.symmetry {
+  margin: 65px 0 55px;
+  text-align: center;
+}
+
+.symmetry-label {
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+.symmetry h2 {
+  margin: 8px 0 20px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.symmetry-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  max-width: 610px;
+  margin: 0 auto;
+}
+
+.symmetry-member {
+  min-width: 0;
+  text-align: center;
+}
+
+.symmetry-member-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #f0e9e5;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+
+.symmetry-member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.symmetry-member-photo:hover img {
+  transform: scale(1.035);
+}
+
+.symmetry-member-name {
+  margin: 12px 0 0;
+  font-size: clamp(17px, 3.5vw, 21px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.symmetry-member-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.symmetry-divider {
+  width: 1px;
+  height: 75%;
+  min-height: 90px;
+  margin: 0;
+  background: var(--sayoi-color);
+}
+
+.symmetry-caption {
+  margin-top: 15px;
+  color: var(--sub-text);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 35px 15px 45px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.back-link {
+  display: inline-block;
+  padding: 9px 23px;
+  border: 1px solid var(--pink);
+  color: var(--pink-dark);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  transition: background 0.3s;
+}
+
+.back-link:hover {
+  background: var(--pink-light);
+}
+
+.footer-logo {
+  margin-top: 28px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.copyright {
+  margin-top: 8px;
+  color: var(--sub-text);
+  font-family: var(--font-sans);
+  font-size: 9px;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 55px)
+    20px
+    calc(env(safe-area-inset-bottom, 0px) + 25px);
+  background: rgba(38,30,32,0.94);
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 5px 35px rgba(0,0,0,0.2);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 15px);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.lightbox-close:focus-visible,
+.member-photo:focus-visible,
+.symmetry-member-photo:focus-visible,
+.back-link:focus-visible,
+.lyrics-link:focus-visible {
+  outline: 3px solid var(--theme-accent, var(--pink));
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 700px) {
+  .hero { padding-top: 85px; }
+  .members { gap: 30px; max-width: 610px; }
+  .story { padding: 0 35px; }
+  .story-body { font-size: 15px; line-height: 2.7; }
+}
+
+@media (max-width: 390px) {
+  .page { width: calc(100% - 26px); }
+  .members { gap: 11px; }
+  .member-name { font-size: 18px; }
+  .story { padding: 0 3px; }
+  .story-body { font-size: 13px; }
+  .mobile-member-bar { gap: 13px; }
+  .dialogue-avatar { width: 36px; height: 36px; flex-basis: 36px; }
+  .story-body .dialogue { gap: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="../index.html" class="site-logo">
+    DLaMAchic-k
+    <span>OFFICIAL SITE</span>
+  </a>
+</header>
+
+<nav class="mobile-member-bar" aria-label="メンバー情報">
+  <div class="mini-member">
+    <img data-image="sayoi" alt="">
+    <div class="mini-member-info">
+      <span class="mini-member-name">紗宵</span>
+      <span class="mini-member-en">SAYOI</span>
+    </div>
+  </div>
+  <div class="mini-member">
+    <img data-image="akina" alt="">
+    <div class="mini-member-info">
+      <span class="mini-member-name">暁那</span>
+      <span class="mini-member-en">AKINA</span>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <section class="hero">
+    <div class="hero-en">DLaMAchic-k / SHORT STORY</div>
+    <h1>同じ歌、ちがう呼吸。</h1>
+    <div class="hero-sub">SAYOI × AKINA</div>
+    <div class="hero-line"></div>
+  </section>
+
+  <section class="members" aria-label="アーティスト写真">
+    <article class="member-card">
+      <div class="member-photo" data-lightbox role="button" tabindex="0" aria-label="紗宵の写真を拡大">
+        <img data-image="sayoi" alt="紗宵のアーティスト写真">
+        <span class="photo-hint">TAP TO VIEW</span>
+      </div>
+      <h2 class="member-name">紗宵</h2>
+      <div class="member-en">SAYOI</div>
+      <div class="member-color"><span class="color-dot sayoi-dot"></span>Azalea Pink</div>
+    </article>
+    <article class="member-card">
+      <div class="member-photo" data-lightbox role="button" tabindex="0" aria-label="暁那の写真を拡大">
+        <img data-image="akina" alt="暁那のアーティスト写真">
+        <span class="photo-hint">TAP TO VIEW</span>
+      </div>
+      <h2 class="member-name">暁那</h2>
+      <div class="member-en">AKINA</div>
+      <div class="member-color"><span class="color-dot akina-dot"></span>Siberia White</div>
+    </article>
+  </section>
+
+  <section class="promise">
+    <div class="promise-label">IN THE STUDIO</div>
+    <div class="promise-main">淡い赤紫</div>
+    <p class="promise-sub">違う声だからこそ重ねられる、二人の音。</p>
+  </section>
+
+  <article class="story">
+    <header class="story-heading">
+      <span>SHORT STORY 05</span>
+      <h2>同じ歌、ちがう呼吸。</h2>
+    </header>
+
+    <div class="story-body">
+      <p>レコーディングスタジオには、空調の低い音と、機材の動作音だけが響いていた。</p>
+      <p>今日の収録曲は『淡い赤紫』。</p>
+      <p>紗宵が詞を書き、二人で歌う、少し大人びたダークポップナンバーだ。</p>
+
+      <p class="dialogue akina">暁那「じゃあ、もう一度サビからいきましょう」</p>
+      <p>暁那がヘッドホンの位置を直す。</p>
+      <p class="dialogue sayoi">紗宵「うん☆」</p>
+      <p>紗宵もマイクの前に立ち、軽く肩を回した。</p>
+
+      <p>イントロが流れる。</p>
+      <p>二人の声は、寸分の狂いもなく重なった。</p>
+      <p>音程も、リズムも、申し分ない。<br>暁那の落ち着いた低音が紗宵の声を支え、紗宵の伸びやかな歌声が曲の輪郭を鮮やかに描いていく。</p>
+      <p>けれど。</p>
+
+      <p class="dialogue akina">暁那「……カット」</p>
+      <p>暁那が小さく息を吐いた。</p>
+      <p class="dialogue sayoi">紗宵「どうしたの、るったん？」</p>
+      <p class="dialogue akina">暁那「悪くはないわ。でも、綺麗にまとまりすぎているのよね」</p>
+      <p class="dialogue sayoi">紗宵「そうかな？」</p>
+      <p class="dialogue akina">暁那「ええ。二人とも、相手に合わせようとしすぎているわ」</p>
+
+      <p>暁那は録音データを再生した。</p>
+      <p>確かに、綺麗だ。<br>綺麗すぎるほどに。</p>
+      <p>互いの呼吸を読み、声の立ち上がりを揃え、相手の音を邪魔しないように細かく調整している。</p>
+      <p>けれど、どこか窮屈だった。</p>
+
+      <p class="dialogue akina">暁那「もう少し、あーた自身の声を出してちょうだい。メインはあーた。私は下で支えるから、遠慮せずに歌って」</p>
+      <p class="dialogue sayoi">紗宵「わかった☆」</p>
+      <p>紗宵は頷いた。</p>
+
+      <p>暁那は歌詞カードに目を落とす。</p>
+      <p>何気なく、二番の歌詞に視線が止まった。</p>
+
+      <p class="lyric-quote">あなたの吐息ひとつさえ<br>セクシーでたまらない</p>
+      <p>……。</p>
+      <p class="lyric-quote">こんなに甘く愛されたら<br>あなたじゃなきゃだめになる</p>
+      <p>…………。</p>
+
+      <p>暁那の指が、歌詞カードの端をつまんだ。</p>
+
+      <div class="inner-thought" aria-label="暁那の心の声">
+        <p>（……紗宵）</p>
+        <p>（いえ、さや……！）</p>
+        <p>（貴女、自分が何を書いているのか分かっているの？）</p>
+        <p>（私が手塩にかけて育て上げた王子様なのよ？）</p>
+        <p>（ステージでの立ち姿も、歌い方も、表情の作り方も。貴女が一番美しく見えるように、どれだけ考えてきたと思っているの）</p>
+        <p>（それなのに……）</p>
+        <p>（誰を想って、こんな言葉を平然と紡いでくれちゃっているわけ？）</p>
+        <p>（「吐息ひとつさえセクシー」？）</p>
+        <p>（「あなたに甘やかされたが最後、もう独りになんて戻れない」？）</p>
+        <p>（……ああ、もう！）</p>
+      </div>
+
+      <p class="dialogue akina">暁那「……あーたね」</p>
+      <p class="dialogue sayoi">紗宵「ん？ なあに、るったん？」</p>
+      <p class="dialogue akina">暁那「……こんな言葉、表現、どこで仕入れてきたわけ？」</p>
+      <p class="dialogue sayoi">紗宵「えっ？　歌詞のこと？」</p>
+      <p class="dialogue akina">暁那「ほかに何があるのよ」</p>
+      <p class="dialogue sayoi">紗宵「んふふ。どうして？」</p>
+      <p class="dialogue akina">暁那「どうして、じゃないでしょう。『あなたの吐息ひとつさえセクシーでたまらない』ですって？」</p>
+      <p class="dialogue sayoi">紗宵「うん☆」</p>
+      <p class="dialogue akina">暁那「『あなたに甘やかされたが最後、もう独りになんて戻れない』？」</p>
+      <p class="dialogue sayoi">紗宵「うんうん☆」</p>
+      <p class="dialogue akina">暁那「……貴女ねぇ」</p>
+
+      <p>暁那は歌詞カードをテーブルに置いた。</p>
+      <p>そして、紗宵との距離を詰める。</p>
+      <p>一歩。<br>もう一歩。</p>
+      <p>紗宵の背後には壁。</p>
+      <p>暁那は片手を壁につき、もう片方の腕を紗宵の腰に回した。</p>
+
+      <p class="dialogue akina">暁那「私の知らないところで、ずいぶん大胆な王子様になったものね……？ いつの間にこんな歌詞を書くようになったのかしらね……？」</p>
+      <p class="dialogue sayoi">紗宵「……るったん？」</p>
+      <p class="dialogue akina">暁那「しかも、ずいぶん幸せそうに歌うじゃない。誰を想っているのかしら？」</p>
+      <p class="dialogue sayoi">紗宵「……妬いてる？」</p>
+      <p class="dialogue akina">暁那「妬いているわよ。悪い？」</p>
+
+      <p>いつもの余裕を含んだ笑顔ではなかった。</p>
+      <p>声は静かでも、目が笑っていない。</p>
+      <p>紗宵は少しだけ目を丸くして、それから口元を緩めた。</p>
+
+      <p class="dialogue sayoi">紗宵「んふふ。るったん、かわいい☆」</p>
+      <p class="dialogue akina">暁那「かわいいで済ませないでちょうだい！」</p>
+      <p class="dialogue sayoi">紗宵「だって、るったんがそんなに怒るなんて思わなかったんだもん」</p>
+      <p class="dialogue akina">暁那「怒るわよ。貴女、自分がどれだけ人を夢中にさせる歌を書いているのか、少しは自覚なさい！」</p>
+      <p class="dialogue sayoi">紗宵「……それ、褒めてる？」</p>
+      <p class="dialogue akina">暁那「褒めているわけないでしょう！」</p>
+      <p class="dialogue sayoi">紗宵「ふふっ」</p>
+
+      <p>紗宵は暁那の顔をじっと見つめた。</p>
+
+      <p class="dialogue sayoi">紗宵「でもね、るったん」</p>
+      <p class="dialogue akina">暁那「何よ」</p>
+      <p class="dialogue sayoi">紗宵「歌詞の中のあたしが、誰かを好きでいることと、今ここでるったんと歌うことは、別々じゃないよ」</p>
+
+      <p>暁那の表情が、ほんの少しだけ変わった。</p>
+
+      <p class="dialogue akina">暁那「……そういう問題じゃないのよ」</p>
+      <p class="dialogue sayoi">紗宵「そう？」</p>
+      <p class="dialogue akina">暁那「そうよ。私は、あーたの歌を誰よりも近くで聴いているんだから」</p>
+      <p class="dialogue sayoi">紗宵「うん」</p>
+      <p class="dialogue akina">暁那「だからこそ、気になるの。そんな顔で、そんな声で、誰を想って歌っているのか」</p>
+
+      <p>紗宵は暁那の腕にそっと手を添えた。</p>
+
+      <p class="dialogue sayoi">紗宵「るったんも、ちゃんと聴いてくれてるんだね」</p>
+      <p class="dialogue akina">暁那「当たり前でしょうよ」</p>
+
+      <p>暁那はようやく、紗宵の腰から腕を離した。</p>
+      <p>けれど、その表情にはまだ納得しきれないものが残っていた。</p>
+
+      <p class="dialogue akina">暁那「……収録に戻るわよ」</p>
+      <p class="dialogue sayoi">紗宵「はーい☆」</p>
+
+      <div class="story-divider">✦</div>
+
+      <p>再びマイクの前に立つ。</p>
+      <p>イントロが流れ、紗宵が歌い始める。</p>
+      <p>暁那も、すぐにハーモニーを重ねた。</p>
+      <p>しかし、今度は少し違った。</p>
+      <p>紗宵の声を包み込むはずの暁那の声が、必要以上に前へ出てくる。</p>
+      <p>低音の存在感が強くなり、紗宵の歌声と競り合うように響いた。</p>
+      <p>音程は正確。<br>リズムも完璧。</p>
+      <p>それなのに、二人の声が気持ちよく溶け合わない。</p>
+
+      <p class="dialogue akina">暁那「……カット」</p>
+      <p>暁那はヘッドホンを外した。</p>
+      <p class="dialogue akina">暁那「ごめんなさい。今のは私のせいね」</p>
+      <p class="dialogue sayoi">紗宵「るったん？」</p>
+      <p class="dialogue akina">暁那「支えるつもりで歌っていたのに、いつの間にか張り合っていたわ」</p>
+      <p>自分で言って、暁那は小さく苦笑した。</p>
+      <p class="dialogue akina">暁那「……まったく。大人げないわね」</p>
+      <p class="dialogue sayoi">紗宵「そんなことないよ？」</p>
+      <p class="dialogue akina">暁那「いいえ。今の私は、あーたの声を引き立てることより、自分の声を聴かせることに夢中になっていたもの」</p>
+      <p>暁那は椅子に腰を下ろした。</p>
+      <p class="dialogue akina">暁那「少し休憩しましょう」</p>
+      <p class="dialogue sayoi">紗宵「うん☆」</p>
+
+      <div class="story-divider">✦</div>
+
+      <p>休憩中。</p>
+      <p>紗宵は歌詞カードを眺めながら、無意識にメロディを口ずさんでいた。</p>
+      <p class="dialogue sayoi">紗宵「淡い赤紫に染まって……」</p>
+      <p>マイクもヘッドホンもない。</p>
+      <p>ただ、いつもの紗宵の声だった。</p>
+      <p>暁那はその隣で、手元の資料を整理していた。</p>
+      <p>けれど、紗宵の歌声が耳に入ると、自然に口が動いた。</p>
+      <p>下の音を、そっと重ねる。</p>
+      <p>紗宵が歌い終える前に、暁那の声が寄り添う。</p>
+      <p>二人は顔を見合わせた。</p>
+
+      <p class="dialogue sayoi">紗宵「……あ」</p>
+      <p class="dialogue akina">暁那「……ふふ」</p>
+
+      <p>もう一度、紗宵が最初から歌い始める。</p>
+      <p>今度は暁那も、特に意識せずに声を重ねた。</p>
+      <p>紗宵は紗宵の呼吸で。<br>暁那は暁那の呼吸で。</p>
+      <p>相手に合わせようとするのではなく、相手の声を聴きながら、自分の声をそこに置いていく。</p>
+      <p>それだけで、二人の歌は自然にひとつの響きになった。</p>
+
+      <p class="dialogue akina">暁那「……今の、いいわね」</p>
+      <p class="dialogue sayoi">紗宵「うん。なんだか、さっきより歌いやすかった」</p>
+      <p class="dialogue akina">暁那「同じ呼吸をする必要なんてなかったのね」</p>
+      <p>暁那は録音機材の方を見た。</p>
+      <p class="dialogue akina">暁那「あなたにはあなたの息遣いがあって、私には私の息遣いがある。それを無理に揃えようとするから、窮屈になるのよ」</p>
+      <p class="dialogue sayoi">紗宵「違う声だから、一緒に歌えるんだね」</p>
+      <p class="dialogue akina">暁那「そういうこと」</p>
+
+      <p>暁那は紗宵の方を向いた。</p>
+      <p class="dialogue akina">暁那「……あーたの声は、あーたにしか出せないもの。私がどれだけ考えても、作り上げても、そこだけは代わってあげられない」</p>
+      <p class="dialogue sayoi">紗宵「るったんが作ってくれたものも、いっぱいあるよ？」</p>
+      <p class="dialogue akina">暁那「ええ。だからこそ、そこは大切にしたいの」</p>
+      <p>暁那は少しだけ笑った。</p>
+      <p class="dialogue akina">暁那「私だけの王子様だもの。誰にも真似できないくらい、綺麗に輝いてもらわなくちゃ困るわ」</p>
+      <p class="dialogue sayoi">紗宵「んふふ。じゃあ、もっと輝いちゃおうかな☆」</p>
+      <p class="dialogue akina">暁那「ええ。遠慮なくね」</p>
+
+      <p>その言葉には、もう先ほどの苛立ちはなかった。</p>
+      <p>けれど、嫉妬が消えたわけでもない。</p>
+      <p>暁那はまだ、歌詞の中の「あなた」に納得していなかった。</p>
+      <p>それでも、紗宵の声を自分のものにしようとは思わなかった。</p>
+
+      <div class="story-divider">✦</div>
+
+      <p class="dialogue akina">暁那「じゃあ、最後にもう一度いきましょう」</p>
+      <p>二人は再びマイクの前に立った。</p>
+      <p>イントロが流れる。</p>
+      <p>紗宵が歌い出す。</p>
+      <p>暁那は、その声を聴いてから、自分の声を重ねた。</p>
+      <p>今度は、紗宵の呼吸を奪わない。</p>
+      <p>紗宵の声が伸びるところでは、そっと支える。<br>紗宵が言葉を置くところでは、少しだけ余白を残す。</p>
+      <p>二人の声は違う。</p>
+      <p>けれど、違うからこそ、互いの足りないところを補い合える。</p>
+
+      <p>最後のサビ。</p>
+      <p class="lyric-quote">あたしの色も　あなたの色も<br>どちらも消さずに重ねて</p>
+
+      <p>二人の声が重なった。</p>
+      <p>歌い終わり、余韻がスタジオに残る。</p>
+      <p>二人はブースを出ずに、そのまま録音された波形を見つめた。</p>
+
+      <p>紗宵はヘッドホンを外し、暁那を振り返る。</p>
+      <p class="dialogue sayoi">紗宵「るったん、今の好き！」</p>
+      <p class="dialogue akina">暁那「私も。ようやく、二人の声になったわね」</p>
+      <p class="dialogue sayoi">紗宵「えへへ☆」</p>
+
+      <p>暁那は歌詞カードを手に取った。</p>
+      <p>そして、最後の一節をもう一度見つめる。</p>
+      <p class="lyric-quote">あなたに甘やかされたが最後<br>もう独りになんて戻れない</p>
+
+      <p class="dialogue akina">暁那「……ねえ、さや」</p>
+      <p class="dialogue sayoi">紗宵「なあに？」</p>
+      <p class="dialogue akina">暁那「私だって、あーたの歌詞に登場する誰かに負けたくないもの」</p>
+      <p>紗宵は一瞬きょとんとして、それから楽しそうに笑った。</p>
+      <p class="dialogue sayoi">紗宵「んふふ。るったん、やっぱり妬いてる☆」</p>
+      <p class="dialogue akina">暁那「……うるさいわね」</p>
+      <p class="dialogue sayoi">紗宵「でも、るったんの声も大好きだよ」</p>
+      <p class="dialogue akina">暁那「……そういうことを、さらっと言うんだから」</p>
+      <p>暁那は歌詞カードを閉じた。</p>
+      <p class="dialogue akina">暁那「まったく。最後まで調子が狂うわ」</p>
+      <p class="dialogue sayoi">紗宵「じゃあ、もう一回歌う？」</p>
+      <p class="dialogue akina">暁那「ええ。何度でも付き合うわよ」</p>
+
+      <p>同じ歌を、違う呼吸で。</p>
+      <p>違う声だからこそ、重ねられる音がある。</p>
+      <p>互いを塗りつぶすのではなく、互いの色を残したまま。</p>
+      <p>二人だけの色は、今日も少しずつ鮮やかになっていく。</p>
+
+      <section class="song-data" aria-label="楽曲情報">
+        <div class="song-data-label">SONG DATA</div>
+        <h3 class="song-data-title">淡い赤紫</h3>
+        <dl class="song-data-list">
+          <dt>Vocal</dt><dd>紗宵・暁那</dd>
+          <dt>Lyrics</dt><dd>紗宵</dd>
+          <dt>Music</dt><dd>Riri</dd>
+          <dt>Arrangement</dt><dd>Maho / Riri</dd>
+        </dl>
+        <a class="lyrics-link" href="../lyrics/awai-akamurasaki.html">歌詞全文を読む　→</a>
+      </section>
+    </div>
+  </article>
+
+  <section class="symmetry" aria-label="二人の写真">
+    <div class="symmetry-label">TOGETHER, ALWAYS</div>
+    <h2>二人で、ひとつ。</h2>
+    <div class="symmetry-pair">
+      <div class="symmetry-member">
+        <div class="symmetry-member-photo" data-lightbox role="button" tabindex="0" aria-label="紗宵の写真を拡大">
+          <img data-image="sayoi" alt="紗宵のアーティスト写真">
+        </div>
+        <p class="symmetry-member-name">紗宵</p>
+        <div class="symmetry-member-color"><span class="color-dot sayoi-dot"></span>Azalea Pink</div>
+      </div>
+      <div class="symmetry-divider" aria-hidden="true"></div>
+      <div class="symmetry-member">
+        <div class="symmetry-member-photo" data-lightbox role="button" tabindex="0" aria-label="暁那の写真を拡大">
+          <img data-image="akina" alt="暁那のアーティスト写真">
+        </div>
+        <p class="symmetry-member-name">暁那</p>
+        <div class="symmetry-member-color"><span class="color-dot akina-dot"></span>Siberia White</div>
+      </div>
+    </div>
+    <p class="symmetry-caption">これから先も、二人で。</p>
+  </section>
+</main>
+
+<nav class="ss-navigation" aria-label="ショートストーリー間の移動">
+  <p class="ss-navigation-heading">CONTINUE THE STORY</p>
+  <div class="ss-navigation-grid">
+    <a class="ss-navigation-link" href="ss04-delicious-beyond.html">
+      <span class="ss-navigation-direction">← PREVIOUS STORY</span>
+      <span class="ss-navigation-title">おいしい、の向こう側。</span>
+    </a>
+    <a class="ss-navigation-link center" href="../index.html#stories">
+      <span class="ss-navigation-direction">STORY INDEX</span>
+      <span class="ss-navigation-title">SS一覧へ</span>
+    </a>
+    <div aria-hidden="true"></div>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <a class="back-link" href="../index.html">BACK TO OFFICIAL SITE</a>
+  <div class="footer-logo">DLaMAchic-k</div>
+  <div class="copyright">© DLaMAchic-k. All Rights Reserved.</div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示" aria-hidden="true" tabindex="-1">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="写真を閉じる">×</button>
+  <img src="" alt="" id="lightbox-image">
+</div>
+
+<script>
+const IMAGE_PATHS = {
+  sayoi: "../images/sayoi.webp",
+  akina: "../images/akina.webp"
+};
+
+document.querySelectorAll("[data-image]").forEach(img => {
+  const imagePath = IMAGE_PATHS[img.dataset.image];
+  if (imagePath) img.src = imagePath;
+});
+
+document.querySelectorAll(".story-body .dialogue").forEach(dialogue => {
+  const isSayoi = dialogue.classList.contains("sayoi");
+  const isAkina = dialogue.classList.contains("akina");
+  if (!isSayoi && !isAkina) return;
+
+  const name = isSayoi ? "紗宵" : "暁那";
+  const imageKey = isSayoi ? "sayoi" : "akina";
+  const originalText = dialogue.textContent.trim();
+  const match = originalText.match(new RegExp("^" + name + "「([\\s\\S]*)」$"));
+  if (!match) return;
+
+  const avatar = document.createElement("img");
+  avatar.className = "dialogue-avatar";
+  avatar.src = IMAGE_PATHS[imageKey];
+  avatar.alt = "";
+
+  const content = document.createElement("div");
+  content.className = "dialogue-content";
+
+  const speaker = document.createElement("span");
+  speaker.className = "dialogue-speaker";
+  speaker.textContent = name;
+
+  const text = document.createElement("p");
+  text.className = "dialogue-text";
+  text.textContent = match[1];
+
+  content.appendChild(speaker);
+  content.appendChild(text);
+
+  dialogue.textContent = "";
+  dialogue.appendChild(avatar);
+  dialogue.appendChild(content);
+});
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const closeButton = document.getElementById("lightbox-close");
+const backgroundElements = [
+  document.querySelector(".site-header"),
+  document.querySelector(".mobile-member-bar"),
+  document.querySelector("main"),
+  document.querySelector(".site-footer")
+];
+
+let previousFocus = null;
+let previousBodyOverflow = "";
+let isOpen = false;
+
+function openLightbox(element) {
+  if (isOpen) return;
+  const image = element.querySelector("img");
+  if (!image || !image.src) return;
+  previousFocus = element;
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  lightbox.classList.add("active");
+  lightbox.setAttribute("aria-hidden", "false");
+  backgroundElements.forEach(item => { if (item) item.inert = true; });
+  previousBodyOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  isOpen = true;
+  closeButton.focus();
+}
+
+function closeLightbox() {
+  if (!isOpen) return;
+  lightbox.classList.remove("active");
+  lightbox.setAttribute("aria-hidden", "true");
+  lightboxImage.src = "";
+  lightboxImage.alt = "";
+  backgroundElements.forEach(item => { if (item) item.inert = false; });
+  document.body.style.overflow = previousBodyOverflow;
+  isOpen = false;
+  if (previousFocus) previousFocus.focus();
+  previousFocus = null;
+}
+
+document.querySelectorAll("[data-lightbox]").forEach(element => {
+  element.addEventListener("click", () => openLightbox(element));
+  element.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(element);
+    }
+  });
+});
+
+closeButton.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", event => {
+  if (!isOpen) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeLightbox();
+    return;
+  }
+  if (event.key === "Tab") {
+    const focusable = Array.from(
+      lightbox.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+    ).filter(item => item.getClientRects().length > 0);
+    if (focusable.length === 0) {
+      event.preventDefault();
+      lightbox.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+</script>
+</body>
+</html>
